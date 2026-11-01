@@ -2935,6 +2935,25 @@ package body .Clients is
       .Models.Deserialize (Reply, "", Result);
    end Order_Info;
 
+   --  order.invoice.add
+   --  Upload a PDF invoice or credit note of the order to the store. The store checks the document after the upload, so a successful response means it was received, not accepted. Use the returned id to find the result of the check in the store.
+   procedure Order_Invoice_Add
+      (Client : in out Client_Type;
+       Order_Invoice_Add_Type : in .Models.OrderInvoiceAdd_Type;
+       Result : out .Models.AttributeAdd200Response_Type) is
+      URI   : Swagger.Clients.URI_Type;
+      Req   : Swagger.Clients.Request_Type;
+      Reply : Swagger.Value_Type;
+   begin
+      Client.Set_Accept (Media_List_1);
+      Client.Initialize (Req, Media_List_1);
+      .Models.Serialize (Req.Stream, "", Order_Invoice_Add_Type);
+
+      URI.Set_Path ("/order.invoice.add.json");
+      Client.Call (Swagger.Clients.POST, URI, Req, Reply);
+      .Models.Deserialize (Reply, "", Result);
+   end Order_Invoice_Add;
+
    --  order.list
    --  Get list of orders from store.
    procedure Order_List

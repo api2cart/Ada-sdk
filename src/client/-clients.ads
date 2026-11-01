@@ -1288,6 +1288,13 @@ package .Clients is
        Allow_User_Defined_Order_Statuses : in Swagger.Nullable_Boolean;
        Result : out .Models.OrderInfo200Response_Type);
 
+   --  order.invoice.add
+   --  Upload a PDF invoice or credit note of the order to the store. The store checks the document after the upload, so a successful response means it was received, not accepted. Use the returned id to find the result of the check in the store.
+   procedure Order_Invoice_Add
+      (Client : in out Client_Type;
+       Order_Invoice_Add_Type : in .Models.OrderInvoiceAdd_Type;
+       Result : out .Models.AttributeAdd200Response_Type);
+
    --  order.list
    --  Get list of orders from store.
    procedure Order_List
