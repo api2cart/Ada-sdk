@@ -1295,6 +1295,22 @@ package .Clients is
        Order_Invoice_Add_Type : in .Models.OrderInvoiceAdd_Type;
        Result : out .Models.AttributeAdd200Response_Type);
 
+   --  order.invoice.list
+   --  Get list of invoices the store issued for orders. Only the invoices of one store are returned, also when filtered by order_ids or ids: the store given in store_id, or the default store when store_id is not given.
+   procedure Order_Invoice_List
+      (Client : in out Client_Type;
+       Count : in Swagger.Nullable_Integer;
+       Page_Cursor : in Swagger.Nullable_UString;
+       Order_Ids : in Swagger.Nullable_UString;
+       Ids : in Swagger.Nullable_UString;
+       Store_Id : in Swagger.Nullable_UString;
+       Created_From : in Swagger.Nullable_UString;
+       Created_To : in Swagger.Nullable_UString;
+       Modified_From : in Swagger.Nullable_UString;
+       Modified_To : in Swagger.Nullable_UString;
+       Response_Fields : in Swagger.Nullable_UString;
+       Result : out .Models.ModelResponseOrderInvoiceList_Type);
+
    --  order.list
    --  Get list of orders from store.
    procedure Order_List

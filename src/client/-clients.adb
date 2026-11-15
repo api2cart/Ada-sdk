@@ -2954,6 +2954,42 @@ package body .Clients is
       .Models.Deserialize (Reply, "", Result);
    end Order_Invoice_Add;
 
+   --  order.invoice.list
+   --  Get list of invoices the store issued for orders. Only the invoices of one store are returned, also when filtered by order_ids or ids: the store given in store_id, or the default store when store_id is not given.
+   procedure Order_Invoice_List
+      (Client : in out Client_Type;
+       Count : in Swagger.Nullable_Integer;
+       Page_Cursor : in Swagger.Nullable_UString;
+       Order_Ids : in Swagger.Nullable_UString;
+       Ids : in Swagger.Nullable_UString;
+       Store_Id : in Swagger.Nullable_UString;
+       Created_From : in Swagger.Nullable_UString;
+       Created_To : in Swagger.Nullable_UString;
+       Modified_From : in Swagger.Nullable_UString;
+       Modified_To : in Swagger.Nullable_UString;
+       Response_Fields : in Swagger.Nullable_UString;
+       Result : out .Models.ModelResponseOrderInvoiceList_Type) is
+      URI   : Swagger.Clients.URI_Type;
+      Reply : Swagger.Value_Type;
+   begin
+      Client.Set_Accept (Media_List_1);
+
+
+      URI.Add_Param ("count", Count);
+      URI.Add_Param ("page_cursor", Page_Cursor);
+      URI.Add_Param ("order_ids", Order_Ids);
+      URI.Add_Param ("ids", Ids);
+      URI.Add_Param ("store_id", Store_Id);
+      URI.Add_Param ("created_from", Created_From);
+      URI.Add_Param ("created_to", Created_To);
+      URI.Add_Param ("modified_from", Modified_From);
+      URI.Add_Param ("modified_to", Modified_To);
+      URI.Add_Param ("response_fields", Response_Fields);
+      URI.Set_Path ("/order.invoice.list.json");
+      Client.Call (Swagger.Clients.GET, URI, Reply);
+      .Models.Deserialize (Reply, "", Result);
+   end Order_Invoice_List;
+
    --  order.list
    --  Get list of orders from store.
    procedure Order_List

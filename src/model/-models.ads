@@ -1962,6 +1962,37 @@ package .Models is
 
 
 
+   type OrderInvoiceTotals_Type is
+     record
+       Subtotal : Swagger.Number;
+       Discount : Swagger.Number;
+       Shipping : Swagger.Number;
+       Tax : Swagger.Number;
+       Total : Swagger.Number;
+       Additional_Fields : Swagger.Object;
+       Custom_Fields : Swagger.Object;
+     end record;
+
+
+   package OrderInvoiceTotals_Type_Vectors is
+      new Ada.Containers.Vectors (Index_Type   => Positive,
+                                  Element_Type => .Models.OrderInvoiceTotals_Type);
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.OrderInvoiceTotals_Type);
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in OrderInvoiceTotals_Type_Vectors.Vector);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.OrderInvoiceTotals_Type);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out OrderInvoiceTotals_Type_Vectors.Vector);
+
+
+
    type OrderItemOption_Type is
      record
        Option_Id : Swagger.Nullable_UString;
@@ -2227,6 +2258,7 @@ package .Models is
    type OrderShipmentAdd200ResponseResult_Type is
      record
        Shipment_Id : Swagger.Nullable_UString;
+       Additional_Fields : Swagger.Object;
      end record;
 
 
@@ -8746,6 +8778,72 @@ package .Models is
 
 
 
+   type OrderInvoiceComment_Type is
+     record
+       Id : Swagger.Nullable_UString;
+       Comment : Swagger.Nullable_UString;
+       Created_At : .Models.A2CDateTime_Type;
+       Notify : Swagger.Nullable_Boolean;
+       Additional_Fields : Swagger.Object;
+       Custom_Fields : Swagger.Object;
+     end record;
+
+
+   package OrderInvoiceComment_Type_Vectors is
+      new Ada.Containers.Vectors (Index_Type   => Positive,
+                                  Element_Type => .Models.OrderInvoiceComment_Type);
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.OrderInvoiceComment_Type);
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in OrderInvoiceComment_Type_Vectors.Vector);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.OrderInvoiceComment_Type);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out OrderInvoiceComment_Type_Vectors.Vector);
+
+
+
+   type OrderInvoiceItem_Type is
+     record
+       Order_Product_Id : Swagger.Nullable_UString;
+       Product_Id : Swagger.Nullable_UString;
+       Variant_Id : Swagger.Nullable_UString;
+       Sku : Swagger.Nullable_UString;
+       Name : Swagger.Nullable_UString;
+       Quantity : Swagger.Number;
+       Price : Swagger.Number;
+       Tax : Swagger.Number;
+       Total : Swagger.Number;
+       Options : .Models.OrderItemOption_Type_Vectors.Vector;
+       Additional_Fields : Swagger.Object;
+       Custom_Fields : Swagger.Object;
+     end record;
+
+
+   package OrderInvoiceItem_Type_Vectors is
+      new Ada.Containers.Vectors (Index_Type   => Positive,
+                                  Element_Type => .Models.OrderInvoiceItem_Type);
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.OrderInvoiceItem_Type);
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in OrderInvoiceItem_Type_Vectors.Vector);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.OrderInvoiceItem_Type);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out OrderInvoiceItem_Type_Vectors.Vector);
+
+
+
    type OrderItem_Type is
      record
        Product_Id : Swagger.Nullable_UString;
@@ -11485,6 +11583,70 @@ package .Models is
 
 
 
+   type OrderInvoice_Type is
+     record
+       Id : Swagger.Nullable_UString;
+       Order_Id : Swagger.Nullable_UString;
+       Number : Swagger.Nullable_UString;
+       Status : Swagger.Nullable_UString;
+       Created_At : .Models.A2CDateTime_Type;
+       Modified_At : .Models.A2CDateTime_Type;
+       Currency : Swagger.Nullable_UString;
+       Totals : .Models.OrderInvoiceTotals_Type;
+       Items : .Models.OrderInvoiceItem_Type_Vectors.Vector;
+       Comments : .Models.OrderInvoiceComment_Type_Vectors.Vector;
+       Additional_Fields : Swagger.Object;
+       Custom_Fields : Swagger.Object;
+     end record;
+
+
+   package OrderInvoice_Type_Vectors is
+      new Ada.Containers.Vectors (Index_Type   => Positive,
+                                  Element_Type => .Models.OrderInvoice_Type);
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.OrderInvoice_Type);
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in OrderInvoice_Type_Vectors.Vector);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.OrderInvoice_Type);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out OrderInvoice_Type_Vectors.Vector);
+
+
+
+   type ResponseOrderInvoiceListResult_Type is
+     record
+       Invoice_Count : Swagger.Nullable_Integer;
+       Invoice : .Models.OrderInvoice_Type_Vectors.Vector;
+       Additional_Fields : Swagger.Object;
+       Custom_Fields : Swagger.Object;
+     end record;
+
+
+   package ResponseOrderInvoiceListResult_Type_Vectors is
+      new Ada.Containers.Vectors (Index_Type   => Positive,
+                                  Element_Type => .Models.ResponseOrderInvoiceListResult_Type);
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.ResponseOrderInvoiceListResult_Type);
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in ResponseOrderInvoiceListResult_Type_Vectors.Vector);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.ResponseOrderInvoiceListResult_Type);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out ResponseOrderInvoiceListResult_Type_Vectors.Vector);
+
+
+
    type ResponseOrderListResult_Type is
      record
        Orders_Count : Swagger.Nullable_Integer;
@@ -13020,6 +13182,36 @@ package .Models is
    procedure Deserialize (From  : in Swagger.Value_Type;
                           Name  : in String;
                           Value : in out ModelResponseOrderAbandonedList_Type_Vectors.Vector);
+
+
+
+   type ModelResponseOrderInvoiceList_Type is
+     record
+       Return_Code : Swagger.Nullable_Integer;
+       Return_Message : Swagger.Nullable_UString;
+       Pagination : .Models.Pagination_Type;
+       Result : .Models.ResponseOrderInvoiceListResult_Type;
+       Additional_Fields : Swagger.Object;
+       Custom_Fields : Swagger.Object;
+     end record;
+
+
+   package ModelResponseOrderInvoiceList_Type_Vectors is
+      new Ada.Containers.Vectors (Index_Type   => Positive,
+                                  Element_Type => .Models.ModelResponseOrderInvoiceList_Type);
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.ModelResponseOrderInvoiceList_Type);
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in ModelResponseOrderInvoiceList_Type_Vectors.Vector);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.ModelResponseOrderInvoiceList_Type);
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out ModelResponseOrderInvoiceList_Type_Vectors.Vector);
 
 
 
