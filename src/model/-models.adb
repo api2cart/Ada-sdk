@@ -5177,6 +5177,63 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
+                        Value : in .Models.ProductAddAdvancedPricesInner_Type) is
+   begin
+      Into.Start_Entity (Name);
+      Serialize (Into, "value", Value.Value);
+      if not Value.Group_Id.Is_Null then
+         Into.Write_Entity ("group_id", Value.Group_Id);
+      end if;
+      Serialize (Into, "quantity", Value.Quantity);
+      if not Value.Start_Time.Is_Null then
+         Into.Write_Entity ("start_time", Value.Start_Time);
+      end if;
+      if not Value.Expire_Time.Is_Null then
+         Into.Write_Entity ("expire_time", Value.Expire_Time);
+      end if;
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in ProductAddAdvancedPricesInner_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.ProductAddAdvancedPricesInner_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "value", Value.Value);
+      Swagger.Streams.Deserialize (Object, "group_id", Value.Group_Id);
+      Swagger.Streams.Deserialize (Object, "quantity", Value.Quantity);
+      Swagger.Streams.Deserialize (Object, "start_time", Value.Start_Time);
+      Swagger.Streams.Deserialize (Object, "expire_time", Value.Expire_Time);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out ProductAddAdvancedPricesInner_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.ProductAddAdvancedPricesInner_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
                         Value : in .Models.ProductAddBatchPayloadInnerAdvancedPricesInner_Type) is
    begin
       Into.Start_Entity (Name);
@@ -11272,6 +11329,118 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
+                        Value : in .Models.Basket_Type) is
+   begin
+      Into.Start_Entity (Name);
+      if not Value.Id.Is_Null then
+         Into.Write_Entity ("id", Value.Id);
+      end if;
+      Serialize (Into, "customer", Value.Customer);
+      Into.Write_Entity ("basket_url", Value.Basket_Url);
+      Serialize (Into, "created_at", Value.Created_At);
+      Serialize (Into, "modified_at", Value.Modified_At);
+      Serialize (Into, "currency", Value.Currency);
+      Serialize (Into, "basket_products", Value.Basket_Products);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in Basket_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.Basket_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "id", Value.Id);
+      Deserialize (Object, "customer", Value.Customer);
+      Swagger.Streams.Deserialize (Object, "basket_url", Value.Basket_Url);
+      Deserialize (Object, "created_at", Value.Created_At);
+      Deserialize (Object, "modified_at", Value.Modified_At);
+      Deserialize (Object, "currency", Value.Currency);
+      Deserialize (Object, "basket_products", Value.Basket_Products);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out Basket_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.Basket_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.BasketInfo200Response_Type) is
+   begin
+      Into.Start_Entity (Name);
+      if not Value.Return_Code.Is_Null then
+         Into.Write_Entity ("return_code", Value.Return_Code);
+      end if;
+      if not Value.Return_Message.Is_Null then
+         Into.Write_Entity ("return_message", Value.Return_Message);
+      end if;
+      Serialize (Into, "result", Value.Result);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in BasketInfo200Response_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.BasketInfo200Response_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "return_code", Value.Return_Code);
+      Swagger.Streams.Deserialize (Object, "return_message", Value.Return_Message);
+      Deserialize (Object, "result", Value.Result);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out BasketInfo200Response_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.BasketInfo200Response_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
                         Value : in .Models.BasketItemAdd200Response_Type) is
    begin
       Into.Start_Entity (Name);
@@ -11716,158 +11885,6 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.Image_Type) is
-   begin
-      Into.Start_Entity (Name);
-      Into.Write_Entity ("id", Value.Id);
-      if not Value.Http_Path.Is_Null then
-         Into.Write_Entity ("http_path", Value.Http_Path);
-      end if;
-      Into.Write_Entity ("file_name", Value.File_Name);
-      Into.Write_Entity ("mime-type", Value.Mime_Type);
-      Into.Write_Entity ("size", Value.Size);
-      Serialize (Into, "create_at", Value.Create_At);
-      Serialize (Into, "modified_at", Value.Modified_At);
-      Into.Write_Entity ("alt", Value.Alt);
-      if not Value.Avail.Is_Null then
-         Into.Write_Entity ("avail", Value.Avail);
-      end if;
-      Into.Write_Entity ("sort_order", Value.Sort_Order);
-      if not Value.P_Type.Is_Null then
-         Into.Write_Entity ("type", Value.P_Type);
-      end if;
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in Image_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.Image_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "id", Value.Id);
-      Swagger.Streams.Deserialize (Object, "http_path", Value.Http_Path);
-      Swagger.Streams.Deserialize (Object, "file_name", Value.File_Name);
-      Swagger.Streams.Deserialize (Object, "mime-type", Value.Mime_Type);
-      Swagger.Streams.Deserialize (Object, "size", Value.Size);
-      Deserialize (Object, "create_at", Value.Create_At);
-      Deserialize (Object, "modified_at", Value.Modified_At);
-      Swagger.Streams.Deserialize (Object, "alt", Value.Alt);
-      Swagger.Streams.Deserialize (Object, "avail", Value.Avail);
-      Swagger.Streams.Deserialize (Object, "sort_order", Value.Sort_Order);
-      Swagger.Streams.Deserialize (Object, "type", Value.P_Type);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out Image_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.Image_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in .Models.Brand_Type) is
-   begin
-      Into.Start_Entity (Name);
-      if not Value.Id.Is_Null then
-         Into.Write_Entity ("id", Value.Id);
-      end if;
-      if not Value.Name.Is_Null then
-         Into.Write_Entity ("name", Value.Name);
-      end if;
-      Into.Write_Entity ("created_time", Value.Created_Time);
-      Into.Write_Entity ("modified_time", Value.Modified_Time);
-      Into.Write_Entity ("full_description", Value.Full_Description);
-      Into.Write_Entity ("short_description", Value.Short_Description);
-      Serialize (Into, "stores_ids", Value.Stores_Ids);
-      if not Value.Active.Is_Null then
-         Into.Write_Entity ("active", Value.Active);
-      end if;
-      if not Value.Url.Is_Null then
-         Into.Write_Entity ("url", Value.Url);
-      end if;
-      Into.Write_Entity ("meta_title", Value.Meta_Title);
-      Into.Write_Entity ("meta_keywords", Value.Meta_Keywords);
-      Into.Write_Entity ("meta_description", Value.Meta_Description);
-      Serialize (Into, "images", Value.Images);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in Brand_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.Brand_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "id", Value.Id);
-      Swagger.Streams.Deserialize (Object, "name", Value.Name);
-      Swagger.Streams.Deserialize (Object, "created_time", Value.Created_Time);
-      Swagger.Streams.Deserialize (Object, "modified_time", Value.Modified_Time);
-      Swagger.Streams.Deserialize (Object, "full_description", Value.Full_Description);
-      Swagger.Streams.Deserialize (Object, "short_description", Value.Short_Description);
-      Swagger.Streams.Deserialize (Object, "stores_ids", Value.Stores_Ids);
-      Swagger.Streams.Deserialize (Object, "active", Value.Active);
-      Swagger.Streams.Deserialize (Object, "url", Value.Url);
-      Swagger.Streams.Deserialize (Object, "meta_title", Value.Meta_Title);
-      Swagger.Streams.Deserialize (Object, "meta_keywords", Value.Meta_Keywords);
-      Swagger.Streams.Deserialize (Object, "meta_description", Value.Meta_Description);
-      Deserialize (Object, "images", Value.Images);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out Brand_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.Brand_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
                         Value : in .Models.Carrier_Type) is
    begin
       Into.Start_Entity (Name);
@@ -12069,6 +12086,410 @@ package body .Models is
                           Value : in out CartGiftcardAdd200Response_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
       Item : .Models.CartGiftcardAdd200Response_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.CartStoreInfo_Type) is
+   begin
+      Into.Start_Entity (Name);
+      if not Value.Store_Id.Is_Null then
+         Into.Write_Entity ("store_id", Value.Store_Id);
+      end if;
+      Into.Write_Entity ("name", Value.Name);
+      Into.Write_Entity ("language", Value.Language);
+      Serialize (Into, "store_languages", Value.Store_Languages);
+      Serialize (Into, "currency", Value.Currency);
+      Serialize (Into, "store_currencies", Value.Store_Currencies);
+      Into.Write_Entity ("timezone", Value.Timezone);
+      Into.Write_Entity ("country", Value.Country);
+      Into.Write_Entity ("root_category_id", Value.Root_Category_Id);
+      Into.Write_Entity ("multi_store_url", Value.Multi_Store_Url);
+      Into.Write_Entity ("active", Value.Active);
+      Into.Write_Entity ("weight_unit", Value.Weight_Unit);
+      Into.Write_Entity ("dimension_unit", Value.Dimension_Unit);
+      Into.Write_Entity ("prices_include_tax", Value.Prices_Include_Tax);
+      Serialize (Into, "carrier_info", Value.Carrier_Info);
+      Serialize (Into, "store_owner_info", Value.Store_Owner_Info);
+      Into.Write_Entity ("default_warehouse_id", Value.Default_Warehouse_Id);
+      Serialize (Into, "channels", Value.Channels);
+      Serialize (Into, "pickup_locations", Value.Pickup_Locations);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in CartStoreInfo_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.CartStoreInfo_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "store_id", Value.Store_Id);
+      Swagger.Streams.Deserialize (Object, "name", Value.Name);
+      Swagger.Streams.Deserialize (Object, "language", Value.Language);
+      Deserialize (Object, "store_languages", Value.Store_Languages);
+      Deserialize (Object, "currency", Value.Currency);
+      Deserialize (Object, "store_currencies", Value.Store_Currencies);
+      Swagger.Streams.Deserialize (Object, "timezone", Value.Timezone);
+      Swagger.Streams.Deserialize (Object, "country", Value.Country);
+      Swagger.Streams.Deserialize (Object, "root_category_id", Value.Root_Category_Id);
+      Swagger.Streams.Deserialize (Object, "multi_store_url", Value.Multi_Store_Url);
+      Swagger.Streams.Deserialize (Object, "active", Value.Active);
+      Swagger.Streams.Deserialize (Object, "weight_unit", Value.Weight_Unit);
+      Swagger.Streams.Deserialize (Object, "dimension_unit", Value.Dimension_Unit);
+      Swagger.Streams.Deserialize (Object, "prices_include_tax", Value.Prices_Include_Tax);
+      Deserialize (Object, "carrier_info", Value.Carrier_Info);
+      Deserialize (Object, "store_owner_info", Value.Store_Owner_Info);
+      Swagger.Streams.Deserialize (Object, "default_warehouse_id", Value.Default_Warehouse_Id);
+      Deserialize (Object, "channels", Value.Channels);
+      Deserialize (Object, "pickup_locations", Value.Pickup_Locations);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out CartStoreInfo_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.CartStoreInfo_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.Cart_Type) is
+   begin
+      Into.Start_Entity (Name);
+      Into.Write_Entity ("name", Value.Name);
+      Into.Write_Entity ("url", Value.Url);
+      Into.Write_Entity ("version", Value.Version);
+      Into.Write_Entity ("bridge_version", Value.Bridge_Version);
+      Into.Write_Entity ("default_rounding_precision", Value.Default_Rounding_Precision);
+      Into.Write_Entity ("db_prefix", Value.Db_Prefix);
+      Serialize (Into, "stores_info", Value.Stores_Info);
+      Serialize (Into, "warehouses", Value.Warehouses);
+      Serialize (Into, "shipping_zones", Value.Shipping_Zones);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in Cart_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.Cart_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "name", Value.Name);
+      Swagger.Streams.Deserialize (Object, "url", Value.Url);
+      Swagger.Streams.Deserialize (Object, "version", Value.Version);
+      Swagger.Streams.Deserialize (Object, "bridge_version", Value.Bridge_Version);
+      Swagger.Streams.Deserialize (Object, "default_rounding_precision", Value.Default_Rounding_Precision);
+      Swagger.Streams.Deserialize (Object, "db_prefix", Value.Db_Prefix);
+      Deserialize (Object, "stores_info", Value.Stores_Info);
+      Deserialize (Object, "warehouses", Value.Warehouses);
+      Deserialize (Object, "shipping_zones", Value.Shipping_Zones);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out Cart_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.Cart_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.CartInfo200Response_Type) is
+   begin
+      Into.Start_Entity (Name);
+      if not Value.Return_Code.Is_Null then
+         Into.Write_Entity ("return_code", Value.Return_Code);
+      end if;
+      if not Value.Return_Message.Is_Null then
+         Into.Write_Entity ("return_message", Value.Return_Message);
+      end if;
+      Serialize (Into, "result", Value.Result);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in CartInfo200Response_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.CartInfo200Response_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "return_code", Value.Return_Code);
+      Swagger.Streams.Deserialize (Object, "return_message", Value.Return_Message);
+      Deserialize (Object, "result", Value.Result);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out CartInfo200Response_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.CartInfo200Response_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.CustomerAddress_Type) is
+   begin
+      Into.Start_Entity (Name);
+      if not Value.Id.Is_Null then
+         Into.Write_Entity ("id", Value.Id);
+      end if;
+      if not Value.P_Type.Is_Null then
+         Into.Write_Entity ("type", Value.P_Type);
+      end if;
+      Into.Write_Entity ("first_name", Value.First_Name);
+      Into.Write_Entity ("last_name", Value.Last_Name);
+      if not Value.Postcode.Is_Null then
+         Into.Write_Entity ("postcode", Value.Postcode);
+      end if;
+      if not Value.Address_1.Is_Null then
+         Into.Write_Entity ("address1", Value.Address_1);
+      end if;
+      Into.Write_Entity ("address2", Value.Address_2);
+      Into.Write_Entity ("phone", Value.Phone);
+      Into.Write_Entity ("phone_mobile", Value.Phone_Mobile);
+      if not Value.City.Is_Null then
+         Into.Write_Entity ("city", Value.City);
+      end if;
+      Serialize (Into, "country", Value.Country);
+      Serialize (Into, "state", Value.State);
+      Into.Write_Entity ("company", Value.Company);
+      Into.Write_Entity ("fax", Value.Fax);
+      Into.Write_Entity ("website", Value.Website);
+      Into.Write_Entity ("gender", Value.Gender);
+      Into.Write_Entity ("region", Value.Region);
+      if not Value.Default.Is_Null then
+         Into.Write_Entity ("default", Value.Default);
+      end if;
+      Into.Write_Entity ("tax_id", Value.Tax_Id);
+      Into.Write_Entity ("identification_number", Value.Identification_Number);
+      Into.Write_Entity ("alias", Value.Alias);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in CustomerAddress_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.CustomerAddress_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "id", Value.Id);
+      Swagger.Streams.Deserialize (Object, "type", Value.P_Type);
+      Swagger.Streams.Deserialize (Object, "first_name", Value.First_Name);
+      Swagger.Streams.Deserialize (Object, "last_name", Value.Last_Name);
+      Swagger.Streams.Deserialize (Object, "postcode", Value.Postcode);
+      Swagger.Streams.Deserialize (Object, "address1", Value.Address_1);
+      Swagger.Streams.Deserialize (Object, "address2", Value.Address_2);
+      Swagger.Streams.Deserialize (Object, "phone", Value.Phone);
+      Swagger.Streams.Deserialize (Object, "phone_mobile", Value.Phone_Mobile);
+      Swagger.Streams.Deserialize (Object, "city", Value.City);
+      Deserialize (Object, "country", Value.Country);
+      Deserialize (Object, "state", Value.State);
+      Swagger.Streams.Deserialize (Object, "company", Value.Company);
+      Swagger.Streams.Deserialize (Object, "fax", Value.Fax);
+      Swagger.Streams.Deserialize (Object, "website", Value.Website);
+      Swagger.Streams.Deserialize (Object, "gender", Value.Gender);
+      Swagger.Streams.Deserialize (Object, "region", Value.Region);
+      Swagger.Streams.Deserialize (Object, "default", Value.Default);
+      Swagger.Streams.Deserialize (Object, "tax_id", Value.Tax_Id);
+      Swagger.Streams.Deserialize (Object, "identification_number", Value.Identification_Number);
+      Swagger.Streams.Deserialize (Object, "alias", Value.Alias);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out CustomerAddress_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.CustomerAddress_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.CartPickupLocation_Type) is
+   begin
+      Into.Start_Entity (Name);
+      Into.Write_Entity ("id", Value.Id);
+      Into.Write_Entity ("name", Value.Name);
+      Into.Write_Entity ("avail", Value.Avail);
+      Serialize (Into, "address", Value.Address);
+      Into.Write_Entity ("pickup_instructions", Value.Pickup_Instructions);
+      Into.Write_Entity ("expected_ready_time", Value.Expected_Ready_Time);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in CartPickupLocation_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.CartPickupLocation_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "id", Value.Id);
+      Swagger.Streams.Deserialize (Object, "name", Value.Name);
+      Swagger.Streams.Deserialize (Object, "avail", Value.Avail);
+      Deserialize (Object, "address", Value.Address);
+      Swagger.Streams.Deserialize (Object, "pickup_instructions", Value.Pickup_Instructions);
+      Swagger.Streams.Deserialize (Object, "expected_ready_time", Value.Expected_Ready_Time);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out CartPickupLocation_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.CartPickupLocation_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.PluginList_Type) is
+   begin
+      Into.Start_Entity (Name);
+      Into.Write_Entity ("all_plugins", Value.All_Plugins);
+      Serialize (Into, "plugins", Value.Plugins);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in PluginList_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.PluginList_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "all_plugins", Value.All_Plugins);
+      Deserialize (Object, "plugins", Value.Plugins);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out PluginList_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.PluginList_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -12345,105 +12766,6 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.CustomerAddress_Type) is
-   begin
-      Into.Start_Entity (Name);
-      if not Value.Id.Is_Null then
-         Into.Write_Entity ("id", Value.Id);
-      end if;
-      if not Value.P_Type.Is_Null then
-         Into.Write_Entity ("type", Value.P_Type);
-      end if;
-      Into.Write_Entity ("first_name", Value.First_Name);
-      Into.Write_Entity ("last_name", Value.Last_Name);
-      if not Value.Postcode.Is_Null then
-         Into.Write_Entity ("postcode", Value.Postcode);
-      end if;
-      if not Value.Address_1.Is_Null then
-         Into.Write_Entity ("address1", Value.Address_1);
-      end if;
-      Into.Write_Entity ("address2", Value.Address_2);
-      Into.Write_Entity ("phone", Value.Phone);
-      Into.Write_Entity ("phone_mobile", Value.Phone_Mobile);
-      if not Value.City.Is_Null then
-         Into.Write_Entity ("city", Value.City);
-      end if;
-      Serialize (Into, "country", Value.Country);
-      Serialize (Into, "state", Value.State);
-      Into.Write_Entity ("company", Value.Company);
-      Into.Write_Entity ("fax", Value.Fax);
-      Into.Write_Entity ("website", Value.Website);
-      Into.Write_Entity ("gender", Value.Gender);
-      Into.Write_Entity ("region", Value.Region);
-      if not Value.Default.Is_Null then
-         Into.Write_Entity ("default", Value.Default);
-      end if;
-      Into.Write_Entity ("tax_id", Value.Tax_Id);
-      Into.Write_Entity ("identification_number", Value.Identification_Number);
-      Into.Write_Entity ("alias", Value.Alias);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in CustomerAddress_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.CustomerAddress_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "id", Value.Id);
-      Swagger.Streams.Deserialize (Object, "type", Value.P_Type);
-      Swagger.Streams.Deserialize (Object, "first_name", Value.First_Name);
-      Swagger.Streams.Deserialize (Object, "last_name", Value.Last_Name);
-      Swagger.Streams.Deserialize (Object, "postcode", Value.Postcode);
-      Swagger.Streams.Deserialize (Object, "address1", Value.Address_1);
-      Swagger.Streams.Deserialize (Object, "address2", Value.Address_2);
-      Swagger.Streams.Deserialize (Object, "phone", Value.Phone);
-      Swagger.Streams.Deserialize (Object, "phone_mobile", Value.Phone_Mobile);
-      Swagger.Streams.Deserialize (Object, "city", Value.City);
-      Deserialize (Object, "country", Value.Country);
-      Deserialize (Object, "state", Value.State);
-      Swagger.Streams.Deserialize (Object, "company", Value.Company);
-      Swagger.Streams.Deserialize (Object, "fax", Value.Fax);
-      Swagger.Streams.Deserialize (Object, "website", Value.Website);
-      Swagger.Streams.Deserialize (Object, "gender", Value.Gender);
-      Swagger.Streams.Deserialize (Object, "region", Value.Region);
-      Swagger.Streams.Deserialize (Object, "default", Value.Default);
-      Swagger.Streams.Deserialize (Object, "tax_id", Value.Tax_Id);
-      Swagger.Streams.Deserialize (Object, "identification_number", Value.Identification_Number);
-      Swagger.Streams.Deserialize (Object, "alias", Value.Alias);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out CustomerAddress_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.CustomerAddress_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
                         Value : in .Models.CartWarehouse_Type) is
    begin
       Into.Start_Entity (Name);
@@ -12492,138 +12814,6 @@ package body .Models is
                           Value : in out CartWarehouse_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
       Item : .Models.CartWarehouse_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in .Models.CouponCondition_Type) is
-   begin
-      Into.Start_Entity (Name);
-      if not Value.Id.Is_Null then
-         Into.Write_Entity ("id", Value.Id);
-      end if;
-      if not Value.Entity.Is_Null then
-         Into.Write_Entity ("entity", Value.Entity);
-      end if;
-      Into.Write_Entity ("match_items", Value.Match_Items);
-      Into.Write_Entity ("key", Value.Key);
-      Into.Write_Entity ("operator", Value.Operator);
-      Into.Write_Entity ("value", Value.Value);
-      Into.Write_Entity ("logic_operator", Value.Logic_Operator);
-      Serialize (Into, "sub-conditions", Value.Sub_Conditions);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in CouponCondition_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.CouponCondition_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "id", Value.Id);
-      Swagger.Streams.Deserialize (Object, "entity", Value.Entity);
-      Swagger.Streams.Deserialize (Object, "match_items", Value.Match_Items);
-      Swagger.Streams.Deserialize (Object, "key", Value.Key);
-      Swagger.Streams.Deserialize (Object, "operator", Value.Operator);
-      Swagger.Streams.Deserialize (Object, "value", Value.Value);
-      Swagger.Streams.Deserialize (Object, "logic_operator", Value.Logic_Operator);
-      Deserialize (Object, "sub-conditions", Value.Sub_Conditions);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out CouponCondition_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.CouponCondition_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in .Models.CatalogPriceRuleAction_Type) is
-   begin
-      Into.Start_Entity (Name);
-      if not Value.Scope.Is_Null then
-         Into.Write_Entity ("scope", Value.Scope);
-      end if;
-      if not Value.Apply_To.Is_Null then
-         Into.Write_Entity ("apply_to", Value.Apply_To);
-      end if;
-      if not Value.P_Type.Is_Null then
-         Into.Write_Entity ("type", Value.P_Type);
-      end if;
-      Serialize (Into, "quantity", Value.Quantity);
-      Serialize (Into, "value", Value.Value);
-      Into.Write_Entity ("currency_code", Value.Currency_Code);
-      Into.Write_Entity ("include_tax", Value.Include_Tax);
-      Serialize (Into, "conditions", Value.Conditions);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in CatalogPriceRuleAction_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.CatalogPriceRuleAction_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "scope", Value.Scope);
-      Swagger.Streams.Deserialize (Object, "apply_to", Value.Apply_To);
-      Swagger.Streams.Deserialize (Object, "type", Value.P_Type);
-      Swagger.Streams.Deserialize (Object, "quantity", Value.Quantity);
-      Swagger.Streams.Deserialize (Object, "value", Value.Value);
-      Swagger.Streams.Deserialize (Object, "currency_code", Value.Currency_Code);
-      Swagger.Streams.Deserialize (Object, "include_tax", Value.Include_Tax);
-      Deserialize (Object, "conditions", Value.Conditions);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out CatalogPriceRuleAction_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.CatalogPriceRuleAction_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -13133,6 +13323,138 @@ package body .Models is
                           Value : in out CategoryInfo200Response_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
       Item : .Models.CategoryInfo200Response_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.CouponCondition_Type) is
+   begin
+      Into.Start_Entity (Name);
+      if not Value.Id.Is_Null then
+         Into.Write_Entity ("id", Value.Id);
+      end if;
+      if not Value.Entity.Is_Null then
+         Into.Write_Entity ("entity", Value.Entity);
+      end if;
+      Into.Write_Entity ("match_items", Value.Match_Items);
+      Into.Write_Entity ("key", Value.Key);
+      Into.Write_Entity ("operator", Value.Operator);
+      Into.Write_Entity ("value", Value.Value);
+      Into.Write_Entity ("logic_operator", Value.Logic_Operator);
+      Serialize (Into, "sub-conditions", Value.Sub_Conditions);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in CouponCondition_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.CouponCondition_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "id", Value.Id);
+      Swagger.Streams.Deserialize (Object, "entity", Value.Entity);
+      Swagger.Streams.Deserialize (Object, "match_items", Value.Match_Items);
+      Swagger.Streams.Deserialize (Object, "key", Value.Key);
+      Swagger.Streams.Deserialize (Object, "operator", Value.Operator);
+      Swagger.Streams.Deserialize (Object, "value", Value.Value);
+      Swagger.Streams.Deserialize (Object, "logic_operator", Value.Logic_Operator);
+      Deserialize (Object, "sub-conditions", Value.Sub_Conditions);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out CouponCondition_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.CouponCondition_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.CatalogPriceRuleAction_Type) is
+   begin
+      Into.Start_Entity (Name);
+      if not Value.Scope.Is_Null then
+         Into.Write_Entity ("scope", Value.Scope);
+      end if;
+      if not Value.Apply_To.Is_Null then
+         Into.Write_Entity ("apply_to", Value.Apply_To);
+      end if;
+      if not Value.P_Type.Is_Null then
+         Into.Write_Entity ("type", Value.P_Type);
+      end if;
+      Serialize (Into, "quantity", Value.Quantity);
+      Serialize (Into, "value", Value.Value);
+      Into.Write_Entity ("currency_code", Value.Currency_Code);
+      Into.Write_Entity ("include_tax", Value.Include_Tax);
+      Serialize (Into, "conditions", Value.Conditions);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in CatalogPriceRuleAction_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.CatalogPriceRuleAction_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "scope", Value.Scope);
+      Swagger.Streams.Deserialize (Object, "apply_to", Value.Apply_To);
+      Swagger.Streams.Deserialize (Object, "type", Value.P_Type);
+      Swagger.Streams.Deserialize (Object, "quantity", Value.Quantity);
+      Swagger.Streams.Deserialize (Object, "value", Value.Value);
+      Swagger.Streams.Deserialize (Object, "currency_code", Value.Currency_Code);
+      Swagger.Streams.Deserialize (Object, "include_tax", Value.Include_Tax);
+      Deserialize (Object, "conditions", Value.Conditions);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out CatalogPriceRuleAction_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.CatalogPriceRuleAction_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -13715,11 +14037,26 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.ResponseAccountSupportedPlatformsResult_Type) is
+                        Value : in .Models.Image_Type) is
    begin
       Into.Start_Entity (Name);
-      Into.Write_Entity ("supported_platforms_count", Value.Supported_Platforms_Count);
-      Serialize (Into, "supported_platforms", Value.Supported_Platforms);
+      Into.Write_Entity ("id", Value.Id);
+      if not Value.Http_Path.Is_Null then
+         Into.Write_Entity ("http_path", Value.Http_Path);
+      end if;
+      Into.Write_Entity ("file_name", Value.File_Name);
+      Into.Write_Entity ("mime-type", Value.Mime_Type);
+      Into.Write_Entity ("size", Value.Size);
+      Serialize (Into, "create_at", Value.Create_At);
+      Serialize (Into, "modified_at", Value.Modified_At);
+      Into.Write_Entity ("alt", Value.Alt);
+      if not Value.Avail.Is_Null then
+         Into.Write_Entity ("avail", Value.Avail);
+      end if;
+      Into.Write_Entity ("sort_order", Value.Sort_Order);
+      if not Value.P_Type.Is_Null then
+         Into.Write_Entity ("type", Value.P_Type);
+      end if;
       Into.Write_Entity ("additional_fields", Value.Additional_Fields);
       Into.Write_Entity ("custom_fields", Value.Custom_Fields);
       Into.End_Entity (Name);
@@ -13727,7 +14064,7 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in ResponseAccountSupportedPlatformsResult_Type_Vectors.Vector) is
+                        Value : in Image_Type_Vectors.Vector) is
    begin
       Into.Start_Array (Name);
       for Item of Value loop
@@ -13738,21 +14075,30 @@ package body .Models is
 
    procedure Deserialize (From  : in Swagger.Value_Type;
                           Name  : in String;
-                          Value : out .Models.ResponseAccountSupportedPlatformsResult_Type) is
+                          Value : out .Models.Image_Type) is
       Object : Swagger.Value_Type;
    begin
       Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "supported_platforms_count", Value.Supported_Platforms_Count);
-      Deserialize (Object, "supported_platforms", Value.Supported_Platforms);
+      Swagger.Streams.Deserialize (Object, "id", Value.Id);
+      Swagger.Streams.Deserialize (Object, "http_path", Value.Http_Path);
+      Swagger.Streams.Deserialize (Object, "file_name", Value.File_Name);
+      Swagger.Streams.Deserialize (Object, "mime-type", Value.Mime_Type);
+      Swagger.Streams.Deserialize (Object, "size", Value.Size);
+      Deserialize (Object, "create_at", Value.Create_At);
+      Deserialize (Object, "modified_at", Value.Modified_At);
+      Swagger.Streams.Deserialize (Object, "alt", Value.Alt);
+      Swagger.Streams.Deserialize (Object, "avail", Value.Avail);
+      Swagger.Streams.Deserialize (Object, "sort_order", Value.Sort_Order);
+      Swagger.Streams.Deserialize (Object, "type", Value.P_Type);
       Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
       Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
    end Deserialize;
 
    procedure Deserialize (From  : in Swagger.Value_Type;
                           Name  : in String;
-                          Value : in out ResponseAccountSupportedPlatformsResult_Type_Vectors.Vector) is
+                          Value : in out Image_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
-      Item : .Models.ResponseAccountSupportedPlatformsResult_Type;
+      Item : .Models.Image_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -13764,12 +14110,30 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.ModelResponseAccountSupportedPlatforms_Type) is
+                        Value : in .Models.Brand_Type) is
    begin
       Into.Start_Entity (Name);
-      Into.Write_Entity ("return_code", Value.Return_Code);
-      Into.Write_Entity ("return_message", Value.Return_Message);
-      Serialize (Into, "result", Value.Result);
+      if not Value.Id.Is_Null then
+         Into.Write_Entity ("id", Value.Id);
+      end if;
+      if not Value.Name.Is_Null then
+         Into.Write_Entity ("name", Value.Name);
+      end if;
+      Into.Write_Entity ("created_time", Value.Created_Time);
+      Into.Write_Entity ("modified_time", Value.Modified_Time);
+      Into.Write_Entity ("full_description", Value.Full_Description);
+      Into.Write_Entity ("short_description", Value.Short_Description);
+      Serialize (Into, "stores_ids", Value.Stores_Ids);
+      if not Value.Active.Is_Null then
+         Into.Write_Entity ("active", Value.Active);
+      end if;
+      if not Value.Url.Is_Null then
+         Into.Write_Entity ("url", Value.Url);
+      end if;
+      Into.Write_Entity ("meta_title", Value.Meta_Title);
+      Into.Write_Entity ("meta_keywords", Value.Meta_Keywords);
+      Into.Write_Entity ("meta_description", Value.Meta_Description);
+      Serialize (Into, "images", Value.Images);
       Into.Write_Entity ("additional_fields", Value.Additional_Fields);
       Into.Write_Entity ("custom_fields", Value.Custom_Fields);
       Into.End_Entity (Name);
@@ -13777,7 +14141,7 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in ModelResponseAccountSupportedPlatforms_Type_Vectors.Vector) is
+                        Value : in Brand_Type_Vectors.Vector) is
    begin
       Into.Start_Array (Name);
       for Item of Value loop
@@ -13788,22 +14152,32 @@ package body .Models is
 
    procedure Deserialize (From  : in Swagger.Value_Type;
                           Name  : in String;
-                          Value : out .Models.ModelResponseAccountSupportedPlatforms_Type) is
+                          Value : out .Models.Brand_Type) is
       Object : Swagger.Value_Type;
    begin
       Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "return_code", Value.Return_Code);
-      Swagger.Streams.Deserialize (Object, "return_message", Value.Return_Message);
-      Deserialize (Object, "result", Value.Result);
+      Swagger.Streams.Deserialize (Object, "id", Value.Id);
+      Swagger.Streams.Deserialize (Object, "name", Value.Name);
+      Swagger.Streams.Deserialize (Object, "created_time", Value.Created_Time);
+      Swagger.Streams.Deserialize (Object, "modified_time", Value.Modified_Time);
+      Swagger.Streams.Deserialize (Object, "full_description", Value.Full_Description);
+      Swagger.Streams.Deserialize (Object, "short_description", Value.Short_Description);
+      Swagger.Streams.Deserialize (Object, "stores_ids", Value.Stores_Ids);
+      Swagger.Streams.Deserialize (Object, "active", Value.Active);
+      Swagger.Streams.Deserialize (Object, "url", Value.Url);
+      Swagger.Streams.Deserialize (Object, "meta_title", Value.Meta_Title);
+      Swagger.Streams.Deserialize (Object, "meta_keywords", Value.Meta_Keywords);
+      Swagger.Streams.Deserialize (Object, "meta_description", Value.Meta_Description);
+      Deserialize (Object, "images", Value.Images);
       Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
       Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
    end Deserialize;
 
    procedure Deserialize (From  : in Swagger.Value_Type;
                           Name  : in String;
-                          Value : in out ModelResponseAccountSupportedPlatforms_Type_Vectors.Vector) is
+                          Value : in out Brand_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
-      Item : .Models.ModelResponseAccountSupportedPlatforms_Type;
+      Item : .Models.Brand_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -15992,118 +16366,6 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.OrderCalculate_Type) is
-   begin
-      Into.Start_Entity (Name);
-      Serialize (Into, "customer", Value.Customer);
-      Serialize (Into, "subtotal", Value.Subtotal);
-      Serialize (Into, "items", Value.Items);
-      Serialize (Into, "bundles", Value.Bundles);
-      Serialize (Into, "currency", Value.Currency);
-      Serialize (Into, "shipping_rates", Value.Shipping_Rates);
-      Serialize (Into, "tax_lines", Value.Tax_Lines);
-      Serialize (Into, "discounts", Value.Discounts);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in OrderCalculate_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.OrderCalculate_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Deserialize (Object, "customer", Value.Customer);
-      Deserialize (Object, "subtotal", Value.Subtotal);
-      Deserialize (Object, "items", Value.Items);
-      Deserialize (Object, "bundles", Value.Bundles);
-      Deserialize (Object, "currency", Value.Currency);
-      Deserialize (Object, "shipping_rates", Value.Shipping_Rates);
-      Deserialize (Object, "tax_lines", Value.Tax_Lines);
-      Deserialize (Object, "discounts", Value.Discounts);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out OrderCalculate_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.OrderCalculate_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in .Models.OrderCalculate200Response_Type) is
-   begin
-      Into.Start_Entity (Name);
-      if not Value.Return_Code.Is_Null then
-         Into.Write_Entity ("return_code", Value.Return_Code);
-      end if;
-      if not Value.Return_Message.Is_Null then
-         Into.Write_Entity ("return_message", Value.Return_Message);
-      end if;
-      Serialize (Into, "result", Value.Result);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in OrderCalculate200Response_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.OrderCalculate200Response_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "return_code", Value.Return_Code);
-      Swagger.Streams.Deserialize (Object, "return_message", Value.Return_Message);
-      Deserialize (Object, "result", Value.Result);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out OrderCalculate200Response_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.OrderCalculate200Response_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
                         Value : in .Models.OrderCalculateBundle_Type) is
    begin
       Into.Start_Entity (Name);
@@ -16312,6 +16574,118 @@ package body .Models is
                           Value : in out OrderCalculateOrderItemInner_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
       Item : .Models.OrderCalculateOrderItemInner_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.OrderCalculate_Type) is
+   begin
+      Into.Start_Entity (Name);
+      Serialize (Into, "customer", Value.Customer);
+      Serialize (Into, "subtotal", Value.Subtotal);
+      Serialize (Into, "items", Value.Items);
+      Serialize (Into, "bundles", Value.Bundles);
+      Serialize (Into, "currency", Value.Currency);
+      Serialize (Into, "shipping_rates", Value.Shipping_Rates);
+      Serialize (Into, "tax_lines", Value.Tax_Lines);
+      Serialize (Into, "discounts", Value.Discounts);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in OrderCalculate_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.OrderCalculate_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Deserialize (Object, "customer", Value.Customer);
+      Deserialize (Object, "subtotal", Value.Subtotal);
+      Deserialize (Object, "items", Value.Items);
+      Deserialize (Object, "bundles", Value.Bundles);
+      Deserialize (Object, "currency", Value.Currency);
+      Deserialize (Object, "shipping_rates", Value.Shipping_Rates);
+      Deserialize (Object, "tax_lines", Value.Tax_Lines);
+      Deserialize (Object, "discounts", Value.Discounts);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out OrderCalculate_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.OrderCalculate_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.OrderCalculate200Response_Type) is
+   begin
+      Into.Start_Entity (Name);
+      if not Value.Return_Code.Is_Null then
+         Into.Write_Entity ("return_code", Value.Return_Code);
+      end if;
+      if not Value.Return_Message.Is_Null then
+         Into.Write_Entity ("return_message", Value.Return_Message);
+      end if;
+      Serialize (Into, "result", Value.Result);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in OrderCalculate200Response_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.OrderCalculate200Response_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "return_code", Value.Return_Code);
+      Swagger.Streams.Deserialize (Object, "return_message", Value.Return_Message);
+      Deserialize (Object, "result", Value.Result);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out OrderCalculate200Response_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.OrderCalculate200Response_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -17956,55 +18330,6 @@ package body .Models is
                           Value : in out ParamDefinitionFilteringConditionsFilterRule_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
       Item : .Models.ParamDefinitionFilteringConditionsFilterRule_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in .Models.PluginList_Type) is
-   begin
-      Into.Start_Entity (Name);
-      Into.Write_Entity ("all_plugins", Value.All_Plugins);
-      Serialize (Into, "plugins", Value.Plugins);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in PluginList_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.PluginList_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "all_plugins", Value.All_Plugins);
-      Deserialize (Object, "plugins", Value.Plugins);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out PluginList_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.PluginList_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -20425,6 +20750,7 @@ package body .Models is
       Serialize (Into, "special_price", Value.Special_Price);
       Serialize (Into, "cost_price", Value.Cost_Price);
       Serialize (Into, "retail_price", Value.Retail_Price);
+      Serialize (Into, "old_price", Value.Old_Price);
       Serialize (Into, "advanced_prices", Value.Advanced_Prices);
       Serialize (Into, "quantity", Value.Quantity);
       Serialize (Into, "reserve_quantity", Value.Reserve_Quantity);
@@ -20525,6 +20851,7 @@ package body .Models is
       Swagger.Streams.Deserialize (Object, "special_price", Value.Special_Price);
       Swagger.Streams.Deserialize (Object, "cost_price", Value.Cost_Price);
       Swagger.Streams.Deserialize (Object, "retail_price", Value.Retail_Price);
+      Swagger.Streams.Deserialize (Object, "old_price", Value.Old_Price);
       Deserialize (Object, "advanced_prices", Value.Advanced_Prices);
       Swagger.Streams.Deserialize (Object, "quantity", Value.Quantity);
       Swagger.Streams.Deserialize (Object, "reserve_quantity", Value.Reserve_Quantity);
@@ -20635,161 +20962,19 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.ProductVariantUpdate_Type) is
+                        Value : in .Models.ResponseAccountSupportedPlatformsResult_Type) is
    begin
       Into.Start_Entity (Name);
-      if not Value.Id.Is_Null then
-         Into.Write_Entity ("id", Value.Id);
-      end if;
-      if not Value.Product_Id.Is_Null then
-         Into.Write_Entity ("product_id", Value.Product_Id);
-      end if;
-      if not Value.Store_Id.Is_Null then
-         Into.Write_Entity ("store_id", Value.Store_Id);
-      end if;
-      if not Value.Lang_Id.Is_Null then
-         Into.Write_Entity ("lang_id", Value.Lang_Id);
-      end if;
-      Serialize (Into, "options", Value.Options);
-      if not Value.Name.Is_Null then
-         Into.Write_Entity ("name", Value.Name);
-      end if;
-      if not Value.Description.Is_Null then
-         Into.Write_Entity ("description", Value.Description);
-      end if;
-      if not Value.Short_Description.Is_Null then
-         Into.Write_Entity ("short_description", Value.Short_Description);
-      end if;
-      if not Value.Model.Is_Null then
-         Into.Write_Entity ("model", Value.Model);
-      end if;
-      if not Value.Sku.Is_Null then
-         Into.Write_Entity ("sku", Value.Sku);
-      end if;
-      if not Value.Visible.Is_Null then
-         Into.Write_Entity ("visible", Value.Visible);
-      end if;
-      if not Value.Status.Is_Null then
-         Into.Write_Entity ("status", Value.Status);
-      end if;
-      if not Value.Backorder_Status.Is_Null then
-         Into.Write_Entity ("backorder_status", Value.Backorder_Status);
-      end if;
-      Serialize (Into, "low_stock_threshold", Value.Low_Stock_Threshold);
-      if not Value.Available_For_Sale.Is_Null then
-         Into.Write_Entity ("available_for_sale", Value.Available_For_Sale);
-      end if;
-      if not Value.Avail.Is_Null then
-         Into.Write_Entity ("avail", Value.Avail);
-      end if;
-      if not Value.Is_Default.Is_Null then
-         Into.Write_Entity ("is_default", Value.Is_Default);
-      end if;
-      if not Value.Is_Free_Shipping.Is_Null then
-         Into.Write_Entity ("is_free_shipping", Value.Is_Free_Shipping);
-      end if;
-      if not Value.Taxable.Is_Null then
-         Into.Write_Entity ("taxable", Value.Taxable);
-      end if;
-      if not Value.Tax_Class_Id.Is_Null then
-         Into.Write_Entity ("tax_class_id", Value.Tax_Class_Id);
-      end if;
-      if not Value.Is_Virtual.Is_Null then
-         Into.Write_Entity ("is_virtual", Value.Is_Virtual);
-      end if;
-      if not Value.Manage_Stock.Is_Null then
-         Into.Write_Entity ("manage_stock", Value.Manage_Stock);
-      end if;
-      if not Value.In_Stock.Is_Null then
-         Into.Write_Entity ("in_stock", Value.In_Stock);
-      end if;
-      if not Value.Warehouse_Id.Is_Null then
-         Into.Write_Entity ("warehouse_id", Value.Warehouse_Id);
-      end if;
-      Serialize (Into, "reserve_quantity", Value.Reserve_Quantity);
-      Serialize (Into, "quantity", Value.Quantity);
-      Serialize (Into, "increase_quantity", Value.Increase_Quantity);
-      Serialize (Into, "reduce_quantity", Value.Reduce_Quantity);
-      if not Value.Prices_Inc_Tax.Is_Null then
-         Into.Write_Entity ("prices_inc_tax", Value.Prices_Inc_Tax);
-      end if;
-      Serialize (Into, "price", Value.Price);
-      Serialize (Into, "special_price", Value.Special_Price);
-      Serialize (Into, "retail_price", Value.Retail_Price);
-      Serialize (Into, "old_price", Value.Old_Price);
-      Serialize (Into, "cost_price", Value.Cost_Price);
-      Serialize (Into, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
-      if not Value.Sprice_Create.Is_Null then
-         Into.Write_Entity ("sprice_create", Value.Sprice_Create);
-      end if;
-      if not Value.Sprice_Expire.Is_Null then
-         Into.Write_Entity ("sprice_expire", Value.Sprice_Expire);
-      end if;
-      if not Value.Measure_Unit.Is_Null then
-         Into.Write_Entity ("measure_unit", Value.Measure_Unit);
-      end if;
-      Serialize (Into, "unit_price", Value.Unit_Price);
-      Serialize (Into, "weight", Value.Weight);
-      if not Value.Barcode.Is_Null then
-         Into.Write_Entity ("barcode", Value.Barcode);
-      end if;
-      Serialize (Into, "width", Value.Width);
-      if not Value.Weight_Unit.Is_Null then
-         Into.Write_Entity ("weight_unit", Value.Weight_Unit);
-      end if;
-      Serialize (Into, "height", Value.Height);
-      Serialize (Into, "length", Value.Length);
-      if not Value.Gtin.Is_Null then
-         Into.Write_Entity ("gtin", Value.Gtin);
-      end if;
-      if not Value.Upc.Is_Null then
-         Into.Write_Entity ("upc", Value.Upc);
-      end if;
-      if not Value.Mpn.Is_Null then
-         Into.Write_Entity ("mpn", Value.Mpn);
-      end if;
-      if not Value.Ean.Is_Null then
-         Into.Write_Entity ("ean", Value.Ean);
-      end if;
-      if not Value.Isbn.Is_Null then
-         Into.Write_Entity ("isbn", Value.Isbn);
-      end if;
-      if not Value.Harmonized_System_Code.Is_Null then
-         Into.Write_Entity ("harmonized_system_code", Value.Harmonized_System_Code);
-      end if;
-      if not Value.Country_Of_Origin.Is_Null then
-         Into.Write_Entity ("country_of_origin", Value.Country_Of_Origin);
-      end if;
-      if not Value.Meta_Title.Is_Null then
-         Into.Write_Entity ("meta_title", Value.Meta_Title);
-      end if;
-      if not Value.Meta_Description.Is_Null then
-         Into.Write_Entity ("meta_description", Value.Meta_Description);
-      end if;
-      if not Value.Meta_Keywords.Is_Null then
-         Into.Write_Entity ("meta_keywords", Value.Meta_Keywords);
-      end if;
-      if not Value.Manufacturer.Is_Null then
-         Into.Write_Entity ("manufacturer", Value.Manufacturer);
-      end if;
-      if not Value.Reindex.Is_Null then
-         Into.Write_Entity ("reindex", Value.Reindex);
-      end if;
-      if not Value.Clear_Cache.Is_Null then
-         Into.Write_Entity ("clear_cache", Value.Clear_Cache);
-      end if;
-      if not Value.Processing_Profile_Id.Is_Null then
-         Into.Write_Entity ("processing_profile_id", Value.Processing_Profile_Id);
-      end if;
-      if not Value.Idempotency_Key.Is_Null then
-         Into.Write_Entity ("idempotency_key", Value.Idempotency_Key);
-      end if;
+      Into.Write_Entity ("supported_platforms_count", Value.Supported_Platforms_Count);
+      Serialize (Into, "supported_platforms", Value.Supported_Platforms);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
       Into.End_Entity (Name);
    end Serialize;
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in ProductVariantUpdate_Type_Vectors.Vector) is
+                        Value : in ResponseAccountSupportedPlatformsResult_Type_Vectors.Vector) is
    begin
       Into.Start_Array (Name);
       for Item of Value loop
@@ -20800,77 +20985,72 @@ package body .Models is
 
    procedure Deserialize (From  : in Swagger.Value_Type;
                           Name  : in String;
-                          Value : out .Models.ProductVariantUpdate_Type) is
+                          Value : out .Models.ResponseAccountSupportedPlatformsResult_Type) is
       Object : Swagger.Value_Type;
    begin
       Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "id", Value.Id);
-      Swagger.Streams.Deserialize (Object, "product_id", Value.Product_Id);
-      Swagger.Streams.Deserialize (Object, "store_id", Value.Store_Id);
-      Swagger.Streams.Deserialize (Object, "lang_id", Value.Lang_Id);
-      Deserialize (Object, "options", Value.Options);
-      Swagger.Streams.Deserialize (Object, "name", Value.Name);
-      Swagger.Streams.Deserialize (Object, "description", Value.Description);
-      Swagger.Streams.Deserialize (Object, "short_description", Value.Short_Description);
-      Swagger.Streams.Deserialize (Object, "model", Value.Model);
-      Swagger.Streams.Deserialize (Object, "sku", Value.Sku);
-      Swagger.Streams.Deserialize (Object, "visible", Value.Visible);
-      Swagger.Streams.Deserialize (Object, "status", Value.Status);
-      Swagger.Streams.Deserialize (Object, "backorder_status", Value.Backorder_Status);
-      Swagger.Streams.Deserialize (Object, "low_stock_threshold", Value.Low_Stock_Threshold);
-      Swagger.Streams.Deserialize (Object, "available_for_sale", Value.Available_For_Sale);
-      Swagger.Streams.Deserialize (Object, "avail", Value.Avail);
-      Swagger.Streams.Deserialize (Object, "is_default", Value.Is_Default);
-      Swagger.Streams.Deserialize (Object, "is_free_shipping", Value.Is_Free_Shipping);
-      Swagger.Streams.Deserialize (Object, "taxable", Value.Taxable);
-      Swagger.Streams.Deserialize (Object, "tax_class_id", Value.Tax_Class_Id);
-      Swagger.Streams.Deserialize (Object, "is_virtual", Value.Is_Virtual);
-      Swagger.Streams.Deserialize (Object, "manage_stock", Value.Manage_Stock);
-      Swagger.Streams.Deserialize (Object, "in_stock", Value.In_Stock);
-      Swagger.Streams.Deserialize (Object, "warehouse_id", Value.Warehouse_Id);
-      Swagger.Streams.Deserialize (Object, "reserve_quantity", Value.Reserve_Quantity);
-      Swagger.Streams.Deserialize (Object, "quantity", Value.Quantity);
-      Swagger.Streams.Deserialize (Object, "increase_quantity", Value.Increase_Quantity);
-      Swagger.Streams.Deserialize (Object, "reduce_quantity", Value.Reduce_Quantity);
-      Swagger.Streams.Deserialize (Object, "prices_inc_tax", Value.Prices_Inc_Tax);
-      Swagger.Streams.Deserialize (Object, "price", Value.Price);
-      Swagger.Streams.Deserialize (Object, "special_price", Value.Special_Price);
-      Swagger.Streams.Deserialize (Object, "retail_price", Value.Retail_Price);
-      Swagger.Streams.Deserialize (Object, "old_price", Value.Old_Price);
-      Swagger.Streams.Deserialize (Object, "cost_price", Value.Cost_Price);
-      Swagger.Streams.Deserialize (Object, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
-      Swagger.Streams.Deserialize (Object, "sprice_create", Value.Sprice_Create);
-      Swagger.Streams.Deserialize (Object, "sprice_expire", Value.Sprice_Expire);
-      Swagger.Streams.Deserialize (Object, "measure_unit", Value.Measure_Unit);
-      Swagger.Streams.Deserialize (Object, "unit_price", Value.Unit_Price);
-      Swagger.Streams.Deserialize (Object, "weight", Value.Weight);
-      Swagger.Streams.Deserialize (Object, "barcode", Value.Barcode);
-      Swagger.Streams.Deserialize (Object, "width", Value.Width);
-      Swagger.Streams.Deserialize (Object, "weight_unit", Value.Weight_Unit);
-      Swagger.Streams.Deserialize (Object, "height", Value.Height);
-      Swagger.Streams.Deserialize (Object, "length", Value.Length);
-      Swagger.Streams.Deserialize (Object, "gtin", Value.Gtin);
-      Swagger.Streams.Deserialize (Object, "upc", Value.Upc);
-      Swagger.Streams.Deserialize (Object, "mpn", Value.Mpn);
-      Swagger.Streams.Deserialize (Object, "ean", Value.Ean);
-      Swagger.Streams.Deserialize (Object, "isbn", Value.Isbn);
-      Swagger.Streams.Deserialize (Object, "harmonized_system_code", Value.Harmonized_System_Code);
-      Swagger.Streams.Deserialize (Object, "country_of_origin", Value.Country_Of_Origin);
-      Swagger.Streams.Deserialize (Object, "meta_title", Value.Meta_Title);
-      Swagger.Streams.Deserialize (Object, "meta_description", Value.Meta_Description);
-      Swagger.Streams.Deserialize (Object, "meta_keywords", Value.Meta_Keywords);
-      Swagger.Streams.Deserialize (Object, "manufacturer", Value.Manufacturer);
-      Swagger.Streams.Deserialize (Object, "reindex", Value.Reindex);
-      Swagger.Streams.Deserialize (Object, "clear_cache", Value.Clear_Cache);
-      Swagger.Streams.Deserialize (Object, "processing_profile_id", Value.Processing_Profile_Id);
-      Swagger.Streams.Deserialize (Object, "idempotency_key", Value.Idempotency_Key);
+      Swagger.Streams.Deserialize (Object, "supported_platforms_count", Value.Supported_Platforms_Count);
+      Deserialize (Object, "supported_platforms", Value.Supported_Platforms);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
    end Deserialize;
 
    procedure Deserialize (From  : in Swagger.Value_Type;
                           Name  : in String;
-                          Value : in out ProductVariantUpdate_Type_Vectors.Vector) is
+                          Value : in out ResponseAccountSupportedPlatformsResult_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
-      Item : .Models.ProductVariantUpdate_Type;
+      Item : .Models.ResponseAccountSupportedPlatformsResult_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.ModelResponseAccountSupportedPlatforms_Type) is
+   begin
+      Into.Start_Entity (Name);
+      Into.Write_Entity ("return_code", Value.Return_Code);
+      Into.Write_Entity ("return_message", Value.Return_Message);
+      Serialize (Into, "result", Value.Result);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in ModelResponseAccountSupportedPlatforms_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.ModelResponseAccountSupportedPlatforms_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "return_code", Value.Return_Code);
+      Swagger.Streams.Deserialize (Object, "return_message", Value.Return_Message);
+      Deserialize (Object, "result", Value.Result);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out ModelResponseAccountSupportedPlatforms_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.ModelResponseAccountSupportedPlatforms_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -21680,6 +21860,55 @@ package body .Models is
                           Value : in out ResponseCartShippingZonesListResult_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
       Item : .Models.ResponseCartShippingZonesListResult_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.ResponseCategoryListResult_Type) is
+   begin
+      Into.Start_Entity (Name);
+      Into.Write_Entity ("categories_count", Value.Categories_Count);
+      Serialize (Into, "category", Value.Category);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in ResponseCategoryListResult_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.ResponseCategoryListResult_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "categories_count", Value.Categories_Count);
+      Deserialize (Object, "category", Value.Category);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out ResponseCategoryListResult_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.ResponseCategoryListResult_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -23537,59 +23766,6 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.TaxClassZipCodes_Type) is
-   begin
-      Into.Start_Entity (Name);
-      if not Value.Is_Range.Is_Null then
-         Into.Write_Entity ("is_range", Value.Is_Range);
-      end if;
-      Serialize (Into, "range", Value.P_Range);
-      Serialize (Into, "fields", Value.Fields);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in TaxClassZipCodes_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.TaxClassZipCodes_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "is_range", Value.Is_Range);
-      Swagger.Streams.Deserialize (Object, "range", Value.P_Range);
-      Deserialize (Object, "fields", Value.Fields);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out TaxClassZipCodes_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.TaxClassZipCodes_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
                         Value : in .Models.TaxClassStates_Type) is
    begin
       Into.Start_Entity (Name);
@@ -23705,6 +23881,59 @@ package body .Models is
                           Value : in out TaxClassCountries_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
       Item : .Models.TaxClassCountries_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in .Models.TaxClassZipCodes_Type) is
+   begin
+      Into.Start_Entity (Name);
+      if not Value.Is_Range.Is_Null then
+         Into.Write_Entity ("is_range", Value.Is_Range);
+      end if;
+      Serialize (Into, "range", Value.P_Range);
+      Serialize (Into, "fields", Value.Fields);
+      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
+      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in TaxClassZipCodes_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.TaxClassZipCodes_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "is_range", Value.Is_Range);
+      Swagger.Streams.Deserialize (Object, "range", Value.P_Range);
+      Deserialize (Object, "fields", Value.Fields);
+      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
+      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out TaxClassZipCodes_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.TaxClassZipCodes_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -24023,55 +24252,6 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.ResponseCategoryListResult_Type) is
-   begin
-      Into.Start_Entity (Name);
-      Into.Write_Entity ("categories_count", Value.Categories_Count);
-      Serialize (Into, "category", Value.Category);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in ResponseCategoryListResult_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.ResponseCategoryListResult_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "categories_count", Value.Categories_Count);
-      Deserialize (Object, "category", Value.Category);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out ResponseCategoryListResult_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.ResponseCategoryListResult_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
                         Value : in .Models.CustomerAdd_Type) is
    begin
       Into.Start_Entity (Name);
@@ -24212,63 +24392,6 @@ package body .Models is
                           Value : in out CustomerAdd_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
       Item : .Models.CustomerAdd_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in .Models.CartPickupLocation_Type) is
-   begin
-      Into.Start_Entity (Name);
-      Into.Write_Entity ("id", Value.Id);
-      Into.Write_Entity ("name", Value.Name);
-      Into.Write_Entity ("avail", Value.Avail);
-      Serialize (Into, "address", Value.Address);
-      Into.Write_Entity ("pickup_instructions", Value.Pickup_Instructions);
-      Into.Write_Entity ("expected_ready_time", Value.Expected_Ready_Time);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in CartPickupLocation_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.CartPickupLocation_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "id", Value.Id);
-      Swagger.Streams.Deserialize (Object, "name", Value.Name);
-      Swagger.Streams.Deserialize (Object, "avail", Value.Avail);
-      Deserialize (Object, "address", Value.Address);
-      Swagger.Streams.Deserialize (Object, "pickup_instructions", Value.Pickup_Instructions);
-      Swagger.Streams.Deserialize (Object, "expected_ready_time", Value.Expected_Ready_Time);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out CartPickupLocation_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.CartPickupLocation_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -27160,155 +27283,152 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.ProductVariantAdd_Type) is
+                        Value : in .Models.ProductVariantUpdate_Type) is
    begin
       Into.Start_Entity (Name);
+      if not Value.Id.Is_Null then
+         Into.Write_Entity ("id", Value.Id);
+      end if;
       if not Value.Product_Id.Is_Null then
          Into.Write_Entity ("product_id", Value.Product_Id);
       end if;
-      Serialize (Into, "attributes", Value.Attributes);
+      if not Value.Store_Id.Is_Null then
+         Into.Write_Entity ("store_id", Value.Store_Id);
+      end if;
+      if not Value.Lang_Id.Is_Null then
+         Into.Write_Entity ("lang_id", Value.Lang_Id);
+      end if;
+      Serialize (Into, "options", Value.Options);
       if not Value.Name.Is_Null then
          Into.Write_Entity ("name", Value.Name);
       end if;
-      Into.Write_Entity ("model", Value.Model);
       if not Value.Description.Is_Null then
          Into.Write_Entity ("description", Value.Description);
       end if;
       if not Value.Short_Description.Is_Null then
          Into.Write_Entity ("short_description", Value.Short_Description);
       end if;
-      if not Value.Available_For_View.Is_Null then
-         Into.Write_Entity ("available_for_view", Value.Available_For_View);
-      end if;
-      if not Value.Available_For_Sale.Is_Null then
-         Into.Write_Entity ("available_for_sale", Value.Available_For_Sale);
-      end if;
-      if not Value.Status.Is_Null then
-         Into.Write_Entity ("status", Value.Status);
-      end if;
-      if not Value.Is_Virtual.Is_Null then
-         Into.Write_Entity ("is_virtual", Value.Is_Virtual);
-      end if;
-      if not Value.Is_Default.Is_Null then
-         Into.Write_Entity ("is_default", Value.Is_Default);
-      end if;
-      if not Value.Store_Id.Is_Null then
-         Into.Write_Entity ("store_id", Value.Store_Id);
-      end if;
-      if not Value.Stores_Ids.Is_Null then
-         Into.Write_Entity ("stores_ids", Value.Stores_Ids);
-      end if;
-      if not Value.Lang_Id.Is_Null then
-         Into.Write_Entity ("lang_id", Value.Lang_Id);
-      end if;
-      Serialize (Into, "price", Value.Price);
-      Serialize (Into, "old_price", Value.Old_Price);
-      Serialize (Into, "cost_price", Value.Cost_Price);
-      Serialize (Into, "special_price", Value.Special_Price);
-      if not Value.Sprice_Create.Is_Null then
-         Into.Write_Entity ("sprice_create", Value.Sprice_Create);
-      end if;
-      if not Value.Sprice_Modified.Is_Null then
-         Into.Write_Entity ("sprice_modified", Value.Sprice_Modified);
-      end if;
-      if not Value.Sprice_Expire.Is_Null then
-         Into.Write_Entity ("sprice_expire", Value.Sprice_Expire);
-      end if;
-      Serialize (Into, "tier_prices", Value.Tier_Prices);
-      if not Value.Measure_Unit.Is_Null then
-         Into.Write_Entity ("measure_unit", Value.Measure_Unit);
-      end if;
-      Serialize (Into, "unit_price", Value.Unit_Price);
-      if not Value.Prices_Inc_Tax.Is_Null then
-         Into.Write_Entity ("prices_inc_tax", Value.Prices_Inc_Tax);
-      end if;
-      Serialize (Into, "quantity", Value.Quantity);
-      if not Value.Warehouse_Id.Is_Null then
-         Into.Write_Entity ("warehouse_id", Value.Warehouse_Id);
-      end if;
-      if not Value.In_Stock.Is_Null then
-         Into.Write_Entity ("in_stock", Value.In_Stock);
-      end if;
-      if not Value.Backorder_Status.Is_Null then
-         Into.Write_Entity ("backorder_status", Value.Backorder_Status);
-      end if;
-      if not Value.Manage_Stock.Is_Null then
-         Into.Write_Entity ("manage_stock", Value.Manage_Stock);
-      end if;
-      Serialize (Into, "low_stock_threshold", Value.Low_Stock_Threshold);
-      Serialize (Into, "weight", Value.Weight);
-      Serialize (Into, "width", Value.Width);
-      Serialize (Into, "height", Value.Height);
-      Serialize (Into, "length", Value.Length);
-      if not Value.Weight_Unit.Is_Null then
-         Into.Write_Entity ("weight_unit", Value.Weight_Unit);
+      if not Value.Model.Is_Null then
+         Into.Write_Entity ("model", Value.Model);
       end if;
       if not Value.Sku.Is_Null then
          Into.Write_Entity ("sku", Value.Sku);
       end if;
+      if not Value.Visible.Is_Null then
+         Into.Write_Entity ("visible", Value.Visible);
+      end if;
+      if not Value.Status.Is_Null then
+         Into.Write_Entity ("status", Value.Status);
+      end if;
+      if not Value.Backorder_Status.Is_Null then
+         Into.Write_Entity ("backorder_status", Value.Backorder_Status);
+      end if;
+      Serialize (Into, "low_stock_threshold", Value.Low_Stock_Threshold);
+      if not Value.Available_For_Sale.Is_Null then
+         Into.Write_Entity ("available_for_sale", Value.Available_For_Sale);
+      end if;
+      if not Value.Avail.Is_Null then
+         Into.Write_Entity ("avail", Value.Avail);
+      end if;
+      if not Value.Is_Default.Is_Null then
+         Into.Write_Entity ("is_default", Value.Is_Default);
+      end if;
+      if not Value.Is_Free_Shipping.Is_Null then
+         Into.Write_Entity ("is_free_shipping", Value.Is_Free_Shipping);
+      end if;
+      if not Value.Taxable.Is_Null then
+         Into.Write_Entity ("taxable", Value.Taxable);
+      end if;
+      if not Value.Tax_Class_Id.Is_Null then
+         Into.Write_Entity ("tax_class_id", Value.Tax_Class_Id);
+      end if;
+      if not Value.Is_Virtual.Is_Null then
+         Into.Write_Entity ("is_virtual", Value.Is_Virtual);
+      end if;
+      if not Value.Manage_Stock.Is_Null then
+         Into.Write_Entity ("manage_stock", Value.Manage_Stock);
+      end if;
+      if not Value.In_Stock.Is_Null then
+         Into.Write_Entity ("in_stock", Value.In_Stock);
+      end if;
+      if not Value.Warehouse_Id.Is_Null then
+         Into.Write_Entity ("warehouse_id", Value.Warehouse_Id);
+      end if;
+      Serialize (Into, "reserve_quantity", Value.Reserve_Quantity);
+      Serialize (Into, "quantity", Value.Quantity);
+      Serialize (Into, "increase_quantity", Value.Increase_Quantity);
+      Serialize (Into, "reduce_quantity", Value.Reduce_Quantity);
+      if not Value.Prices_Inc_Tax.Is_Null then
+         Into.Write_Entity ("prices_inc_tax", Value.Prices_Inc_Tax);
+      end if;
+      Serialize (Into, "price", Value.Price);
+      Serialize (Into, "special_price", Value.Special_Price);
+      Serialize (Into, "retail_price", Value.Retail_Price);
+      Serialize (Into, "old_price", Value.Old_Price);
+      Serialize (Into, "cost_price", Value.Cost_Price);
+      Serialize (Into, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
+      if not Value.Sprice_Create.Is_Null then
+         Into.Write_Entity ("sprice_create", Value.Sprice_Create);
+      end if;
+      if not Value.Sprice_Expire.Is_Null then
+         Into.Write_Entity ("sprice_expire", Value.Sprice_Expire);
+      end if;
+      Serialize (Into, "advanced_prices", Value.Advanced_Prices);
+      if not Value.Measure_Unit.Is_Null then
+         Into.Write_Entity ("measure_unit", Value.Measure_Unit);
+      end if;
+      Serialize (Into, "unit_price", Value.Unit_Price);
+      Serialize (Into, "weight", Value.Weight);
       if not Value.Barcode.Is_Null then
          Into.Write_Entity ("barcode", Value.Barcode);
       end if;
+      Serialize (Into, "width", Value.Width);
+      if not Value.Weight_Unit.Is_Null then
+         Into.Write_Entity ("weight_unit", Value.Weight_Unit);
+      end if;
+      Serialize (Into, "height", Value.Height);
+      Serialize (Into, "length", Value.Length);
       if not Value.Gtin.Is_Null then
          Into.Write_Entity ("gtin", Value.Gtin);
       end if;
       if not Value.Upc.Is_Null then
          Into.Write_Entity ("upc", Value.Upc);
       end if;
-      if not Value.Ean.Is_Null then
-         Into.Write_Entity ("ean", Value.Ean);
-      end if;
       if not Value.Mpn.Is_Null then
          Into.Write_Entity ("mpn", Value.Mpn);
+      end if;
+      if not Value.Ean.Is_Null then
+         Into.Write_Entity ("ean", Value.Ean);
       end if;
       if not Value.Isbn.Is_Null then
          Into.Write_Entity ("isbn", Value.Isbn);
       end if;
-      if not Value.Seo_Url.Is_Null then
-         Into.Write_Entity ("seo_url", Value.Seo_Url);
-      end if;
-      if not Value.Manufacturer.Is_Null then
-         Into.Write_Entity ("manufacturer", Value.Manufacturer);
-      end if;
-      if not Value.Created_At.Is_Null then
-         Into.Write_Entity ("created_at", Value.Created_At);
-      end if;
-      if not Value.Meta_Title.Is_Null then
-         Into.Write_Entity ("meta_title", Value.Meta_Title);
-      end if;
-      if not Value.Meta_Keywords.Is_Null then
-         Into.Write_Entity ("meta_keywords", Value.Meta_Keywords);
-      end if;
-      if not Value.Meta_Description.Is_Null then
-         Into.Write_Entity ("meta_description", Value.Meta_Description);
-      end if;
-      if not Value.Url.Is_Null then
-         Into.Write_Entity ("url", Value.Url);
-      end if;
-      if not Value.Tax_Class_Id.Is_Null then
-         Into.Write_Entity ("tax_class_id", Value.Tax_Class_Id);
-      end if;
-      if not Value.Taxable.Is_Null then
-         Into.Write_Entity ("taxable", Value.Taxable);
-      end if;
-      Serialize (Into, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
-      if not Value.Is_Free_Shipping.Is_Null then
-         Into.Write_Entity ("is_free_shipping", Value.Is_Free_Shipping);
+      if not Value.Harmonized_System_Code.Is_Null then
+         Into.Write_Entity ("harmonized_system_code", Value.Harmonized_System_Code);
       end if;
       if not Value.Country_Of_Origin.Is_Null then
          Into.Write_Entity ("country_of_origin", Value.Country_Of_Origin);
       end if;
-      if not Value.Harmonized_System_Code.Is_Null then
-         Into.Write_Entity ("harmonized_system_code", Value.Harmonized_System_Code);
+      if not Value.Meta_Title.Is_Null then
+         Into.Write_Entity ("meta_title", Value.Meta_Title);
       end if;
-      if not Value.Processing_Profile_Id.Is_Null then
-         Into.Write_Entity ("processing_profile_id", Value.Processing_Profile_Id);
+      if not Value.Meta_Description.Is_Null then
+         Into.Write_Entity ("meta_description", Value.Meta_Description);
       end if;
-      if not Value.Marketplace_Item_Properties.Is_Null then
-         Into.Write_Entity ("marketplace_item_properties", Value.Marketplace_Item_Properties);
+      if not Value.Meta_Keywords.Is_Null then
+         Into.Write_Entity ("meta_keywords", Value.Meta_Keywords);
+      end if;
+      if not Value.Manufacturer.Is_Null then
+         Into.Write_Entity ("manufacturer", Value.Manufacturer);
+      end if;
+      if not Value.Reindex.Is_Null then
+         Into.Write_Entity ("reindex", Value.Reindex);
       end if;
       if not Value.Clear_Cache.Is_Null then
          Into.Write_Entity ("clear_cache", Value.Clear_Cache);
+      end if;
+      if not Value.Processing_Profile_Id.Is_Null then
+         Into.Write_Entity ("processing_profile_id", Value.Processing_Profile_Id);
       end if;
       if not Value.Idempotency_Key.Is_Null then
          Into.Write_Entity ("idempotency_key", Value.Idempotency_Key);
@@ -27318,7 +27438,7 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in ProductVariantAdd_Type_Vectors.Vector) is
+                        Value : in ProductVariantUpdate_Type_Vectors.Vector) is
    begin
       Into.Start_Array (Name);
       for Item of Value loop
@@ -27329,77 +27449,78 @@ package body .Models is
 
    procedure Deserialize (From  : in Swagger.Value_Type;
                           Name  : in String;
-                          Value : out .Models.ProductVariantAdd_Type) is
+                          Value : out .Models.ProductVariantUpdate_Type) is
       Object : Swagger.Value_Type;
    begin
       Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "id", Value.Id);
       Swagger.Streams.Deserialize (Object, "product_id", Value.Product_Id);
-      Deserialize (Object, "attributes", Value.Attributes);
+      Swagger.Streams.Deserialize (Object, "store_id", Value.Store_Id);
+      Swagger.Streams.Deserialize (Object, "lang_id", Value.Lang_Id);
+      Deserialize (Object, "options", Value.Options);
       Swagger.Streams.Deserialize (Object, "name", Value.Name);
-      Swagger.Streams.Deserialize (Object, "model", Value.Model);
       Swagger.Streams.Deserialize (Object, "description", Value.Description);
       Swagger.Streams.Deserialize (Object, "short_description", Value.Short_Description);
-      Swagger.Streams.Deserialize (Object, "available_for_view", Value.Available_For_View);
-      Swagger.Streams.Deserialize (Object, "available_for_sale", Value.Available_For_Sale);
+      Swagger.Streams.Deserialize (Object, "model", Value.Model);
+      Swagger.Streams.Deserialize (Object, "sku", Value.Sku);
+      Swagger.Streams.Deserialize (Object, "visible", Value.Visible);
       Swagger.Streams.Deserialize (Object, "status", Value.Status);
-      Swagger.Streams.Deserialize (Object, "is_virtual", Value.Is_Virtual);
+      Swagger.Streams.Deserialize (Object, "backorder_status", Value.Backorder_Status);
+      Swagger.Streams.Deserialize (Object, "low_stock_threshold", Value.Low_Stock_Threshold);
+      Swagger.Streams.Deserialize (Object, "available_for_sale", Value.Available_For_Sale);
+      Swagger.Streams.Deserialize (Object, "avail", Value.Avail);
       Swagger.Streams.Deserialize (Object, "is_default", Value.Is_Default);
-      Swagger.Streams.Deserialize (Object, "store_id", Value.Store_Id);
-      Swagger.Streams.Deserialize (Object, "stores_ids", Value.Stores_Ids);
-      Swagger.Streams.Deserialize (Object, "lang_id", Value.Lang_Id);
+      Swagger.Streams.Deserialize (Object, "is_free_shipping", Value.Is_Free_Shipping);
+      Swagger.Streams.Deserialize (Object, "taxable", Value.Taxable);
+      Swagger.Streams.Deserialize (Object, "tax_class_id", Value.Tax_Class_Id);
+      Swagger.Streams.Deserialize (Object, "is_virtual", Value.Is_Virtual);
+      Swagger.Streams.Deserialize (Object, "manage_stock", Value.Manage_Stock);
+      Swagger.Streams.Deserialize (Object, "in_stock", Value.In_Stock);
+      Swagger.Streams.Deserialize (Object, "warehouse_id", Value.Warehouse_Id);
+      Swagger.Streams.Deserialize (Object, "reserve_quantity", Value.Reserve_Quantity);
+      Swagger.Streams.Deserialize (Object, "quantity", Value.Quantity);
+      Swagger.Streams.Deserialize (Object, "increase_quantity", Value.Increase_Quantity);
+      Swagger.Streams.Deserialize (Object, "reduce_quantity", Value.Reduce_Quantity);
+      Swagger.Streams.Deserialize (Object, "prices_inc_tax", Value.Prices_Inc_Tax);
       Swagger.Streams.Deserialize (Object, "price", Value.Price);
+      Swagger.Streams.Deserialize (Object, "special_price", Value.Special_Price);
+      Swagger.Streams.Deserialize (Object, "retail_price", Value.Retail_Price);
       Swagger.Streams.Deserialize (Object, "old_price", Value.Old_Price);
       Swagger.Streams.Deserialize (Object, "cost_price", Value.Cost_Price);
-      Swagger.Streams.Deserialize (Object, "special_price", Value.Special_Price);
+      Swagger.Streams.Deserialize (Object, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
       Swagger.Streams.Deserialize (Object, "sprice_create", Value.Sprice_Create);
-      Swagger.Streams.Deserialize (Object, "sprice_modified", Value.Sprice_Modified);
       Swagger.Streams.Deserialize (Object, "sprice_expire", Value.Sprice_Expire);
-      Deserialize (Object, "tier_prices", Value.Tier_Prices);
+      Deserialize (Object, "advanced_prices", Value.Advanced_Prices);
       Swagger.Streams.Deserialize (Object, "measure_unit", Value.Measure_Unit);
       Swagger.Streams.Deserialize (Object, "unit_price", Value.Unit_Price);
-      Swagger.Streams.Deserialize (Object, "prices_inc_tax", Value.Prices_Inc_Tax);
-      Swagger.Streams.Deserialize (Object, "quantity", Value.Quantity);
-      Swagger.Streams.Deserialize (Object, "warehouse_id", Value.Warehouse_Id);
-      Swagger.Streams.Deserialize (Object, "in_stock", Value.In_Stock);
-      Swagger.Streams.Deserialize (Object, "backorder_status", Value.Backorder_Status);
-      Swagger.Streams.Deserialize (Object, "manage_stock", Value.Manage_Stock);
-      Swagger.Streams.Deserialize (Object, "low_stock_threshold", Value.Low_Stock_Threshold);
       Swagger.Streams.Deserialize (Object, "weight", Value.Weight);
+      Swagger.Streams.Deserialize (Object, "barcode", Value.Barcode);
       Swagger.Streams.Deserialize (Object, "width", Value.Width);
+      Swagger.Streams.Deserialize (Object, "weight_unit", Value.Weight_Unit);
       Swagger.Streams.Deserialize (Object, "height", Value.Height);
       Swagger.Streams.Deserialize (Object, "length", Value.Length);
-      Swagger.Streams.Deserialize (Object, "weight_unit", Value.Weight_Unit);
-      Swagger.Streams.Deserialize (Object, "sku", Value.Sku);
-      Swagger.Streams.Deserialize (Object, "barcode", Value.Barcode);
       Swagger.Streams.Deserialize (Object, "gtin", Value.Gtin);
       Swagger.Streams.Deserialize (Object, "upc", Value.Upc);
-      Swagger.Streams.Deserialize (Object, "ean", Value.Ean);
       Swagger.Streams.Deserialize (Object, "mpn", Value.Mpn);
+      Swagger.Streams.Deserialize (Object, "ean", Value.Ean);
       Swagger.Streams.Deserialize (Object, "isbn", Value.Isbn);
-      Swagger.Streams.Deserialize (Object, "seo_url", Value.Seo_Url);
-      Swagger.Streams.Deserialize (Object, "manufacturer", Value.Manufacturer);
-      Swagger.Streams.Deserialize (Object, "created_at", Value.Created_At);
-      Swagger.Streams.Deserialize (Object, "meta_title", Value.Meta_Title);
-      Swagger.Streams.Deserialize (Object, "meta_keywords", Value.Meta_Keywords);
-      Swagger.Streams.Deserialize (Object, "meta_description", Value.Meta_Description);
-      Swagger.Streams.Deserialize (Object, "url", Value.Url);
-      Swagger.Streams.Deserialize (Object, "tax_class_id", Value.Tax_Class_Id);
-      Swagger.Streams.Deserialize (Object, "taxable", Value.Taxable);
-      Swagger.Streams.Deserialize (Object, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
-      Swagger.Streams.Deserialize (Object, "is_free_shipping", Value.Is_Free_Shipping);
-      Swagger.Streams.Deserialize (Object, "country_of_origin", Value.Country_Of_Origin);
       Swagger.Streams.Deserialize (Object, "harmonized_system_code", Value.Harmonized_System_Code);
-      Swagger.Streams.Deserialize (Object, "processing_profile_id", Value.Processing_Profile_Id);
-      Swagger.Streams.Deserialize (Object, "marketplace_item_properties", Value.Marketplace_Item_Properties);
+      Swagger.Streams.Deserialize (Object, "country_of_origin", Value.Country_Of_Origin);
+      Swagger.Streams.Deserialize (Object, "meta_title", Value.Meta_Title);
+      Swagger.Streams.Deserialize (Object, "meta_description", Value.Meta_Description);
+      Swagger.Streams.Deserialize (Object, "meta_keywords", Value.Meta_Keywords);
+      Swagger.Streams.Deserialize (Object, "manufacturer", Value.Manufacturer);
+      Swagger.Streams.Deserialize (Object, "reindex", Value.Reindex);
       Swagger.Streams.Deserialize (Object, "clear_cache", Value.Clear_Cache);
+      Swagger.Streams.Deserialize (Object, "processing_profile_id", Value.Processing_Profile_Id);
       Swagger.Streams.Deserialize (Object, "idempotency_key", Value.Idempotency_Key);
    end Deserialize;
 
    procedure Deserialize (From  : in Swagger.Value_Type;
                           Name  : in String;
-                          Value : in out ProductVariantAdd_Type_Vectors.Vector) is
+                          Value : in out ProductVariantUpdate_Type_Vectors.Vector) is
       List : Swagger.Value_Array_Type;
-      Item : .Models.ProductVariantAdd_Type;
+      Item : .Models.ProductVariantUpdate_Type;
    begin
       Value.Clear;
       Swagger.Streams.Deserialize (From, Name, List);
@@ -27580,205 +27701,6 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.CartStoreInfo_Type) is
-   begin
-      Into.Start_Entity (Name);
-      if not Value.Store_Id.Is_Null then
-         Into.Write_Entity ("store_id", Value.Store_Id);
-      end if;
-      Into.Write_Entity ("name", Value.Name);
-      Into.Write_Entity ("language", Value.Language);
-      Serialize (Into, "store_languages", Value.Store_Languages);
-      Serialize (Into, "currency", Value.Currency);
-      Serialize (Into, "store_currencies", Value.Store_Currencies);
-      Into.Write_Entity ("timezone", Value.Timezone);
-      Into.Write_Entity ("country", Value.Country);
-      Into.Write_Entity ("root_category_id", Value.Root_Category_Id);
-      Into.Write_Entity ("multi_store_url", Value.Multi_Store_Url);
-      Into.Write_Entity ("active", Value.Active);
-      Into.Write_Entity ("weight_unit", Value.Weight_Unit);
-      Into.Write_Entity ("dimension_unit", Value.Dimension_Unit);
-      Into.Write_Entity ("prices_include_tax", Value.Prices_Include_Tax);
-      Serialize (Into, "carrier_info", Value.Carrier_Info);
-      Serialize (Into, "store_owner_info", Value.Store_Owner_Info);
-      Into.Write_Entity ("default_warehouse_id", Value.Default_Warehouse_Id);
-      Serialize (Into, "channels", Value.Channels);
-      Serialize (Into, "pickup_locations", Value.Pickup_Locations);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in CartStoreInfo_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.CartStoreInfo_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "store_id", Value.Store_Id);
-      Swagger.Streams.Deserialize (Object, "name", Value.Name);
-      Swagger.Streams.Deserialize (Object, "language", Value.Language);
-      Deserialize (Object, "store_languages", Value.Store_Languages);
-      Deserialize (Object, "currency", Value.Currency);
-      Deserialize (Object, "store_currencies", Value.Store_Currencies);
-      Swagger.Streams.Deserialize (Object, "timezone", Value.Timezone);
-      Swagger.Streams.Deserialize (Object, "country", Value.Country);
-      Swagger.Streams.Deserialize (Object, "root_category_id", Value.Root_Category_Id);
-      Swagger.Streams.Deserialize (Object, "multi_store_url", Value.Multi_Store_Url);
-      Swagger.Streams.Deserialize (Object, "active", Value.Active);
-      Swagger.Streams.Deserialize (Object, "weight_unit", Value.Weight_Unit);
-      Swagger.Streams.Deserialize (Object, "dimension_unit", Value.Dimension_Unit);
-      Swagger.Streams.Deserialize (Object, "prices_include_tax", Value.Prices_Include_Tax);
-      Deserialize (Object, "carrier_info", Value.Carrier_Info);
-      Deserialize (Object, "store_owner_info", Value.Store_Owner_Info);
-      Swagger.Streams.Deserialize (Object, "default_warehouse_id", Value.Default_Warehouse_Id);
-      Deserialize (Object, "channels", Value.Channels);
-      Deserialize (Object, "pickup_locations", Value.Pickup_Locations);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out CartStoreInfo_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.CartStoreInfo_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in .Models.Cart_Type) is
-   begin
-      Into.Start_Entity (Name);
-      Into.Write_Entity ("name", Value.Name);
-      Into.Write_Entity ("url", Value.Url);
-      Into.Write_Entity ("version", Value.Version);
-      Into.Write_Entity ("bridge_version", Value.Bridge_Version);
-      Into.Write_Entity ("default_rounding_precision", Value.Default_Rounding_Precision);
-      Into.Write_Entity ("db_prefix", Value.Db_Prefix);
-      Serialize (Into, "stores_info", Value.Stores_Info);
-      Serialize (Into, "warehouses", Value.Warehouses);
-      Serialize (Into, "shipping_zones", Value.Shipping_Zones);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in Cart_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.Cart_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "name", Value.Name);
-      Swagger.Streams.Deserialize (Object, "url", Value.Url);
-      Swagger.Streams.Deserialize (Object, "version", Value.Version);
-      Swagger.Streams.Deserialize (Object, "bridge_version", Value.Bridge_Version);
-      Swagger.Streams.Deserialize (Object, "default_rounding_precision", Value.Default_Rounding_Precision);
-      Swagger.Streams.Deserialize (Object, "db_prefix", Value.Db_Prefix);
-      Deserialize (Object, "stores_info", Value.Stores_Info);
-      Deserialize (Object, "warehouses", Value.Warehouses);
-      Deserialize (Object, "shipping_zones", Value.Shipping_Zones);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out Cart_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.Cart_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in .Models.CartInfo200Response_Type) is
-   begin
-      Into.Start_Entity (Name);
-      if not Value.Return_Code.Is_Null then
-         Into.Write_Entity ("return_code", Value.Return_Code);
-      end if;
-      if not Value.Return_Message.Is_Null then
-         Into.Write_Entity ("return_message", Value.Return_Message);
-      end if;
-      Serialize (Into, "result", Value.Result);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in CartInfo200Response_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.CartInfo200Response_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "return_code", Value.Return_Code);
-      Swagger.Streams.Deserialize (Object, "return_message", Value.Return_Message);
-      Deserialize (Object, "result", Value.Result);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out CartInfo200Response_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.CartInfo200Response_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
                         Value : in .Models.ProductAddSpecificsInner_Type) is
    begin
       Into.Start_Entity (Name);
@@ -27844,6 +27766,263 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
+                        Value : in .Models.ProductVariantAdd_Type) is
+   begin
+      Into.Start_Entity (Name);
+      if not Value.Product_Id.Is_Null then
+         Into.Write_Entity ("product_id", Value.Product_Id);
+      end if;
+      Serialize (Into, "attributes", Value.Attributes);
+      if not Value.Name.Is_Null then
+         Into.Write_Entity ("name", Value.Name);
+      end if;
+      Into.Write_Entity ("model", Value.Model);
+      if not Value.Description.Is_Null then
+         Into.Write_Entity ("description", Value.Description);
+      end if;
+      if not Value.Short_Description.Is_Null then
+         Into.Write_Entity ("short_description", Value.Short_Description);
+      end if;
+      if not Value.Available_For_View.Is_Null then
+         Into.Write_Entity ("available_for_view", Value.Available_For_View);
+      end if;
+      if not Value.Available_For_Sale.Is_Null then
+         Into.Write_Entity ("available_for_sale", Value.Available_For_Sale);
+      end if;
+      if not Value.Status.Is_Null then
+         Into.Write_Entity ("status", Value.Status);
+      end if;
+      if not Value.Is_Virtual.Is_Null then
+         Into.Write_Entity ("is_virtual", Value.Is_Virtual);
+      end if;
+      if not Value.Is_Default.Is_Null then
+         Into.Write_Entity ("is_default", Value.Is_Default);
+      end if;
+      if not Value.Store_Id.Is_Null then
+         Into.Write_Entity ("store_id", Value.Store_Id);
+      end if;
+      if not Value.Stores_Ids.Is_Null then
+         Into.Write_Entity ("stores_ids", Value.Stores_Ids);
+      end if;
+      if not Value.Lang_Id.Is_Null then
+         Into.Write_Entity ("lang_id", Value.Lang_Id);
+      end if;
+      Serialize (Into, "price", Value.Price);
+      Serialize (Into, "old_price", Value.Old_Price);
+      Serialize (Into, "cost_price", Value.Cost_Price);
+      Serialize (Into, "special_price", Value.Special_Price);
+      if not Value.Sprice_Create.Is_Null then
+         Into.Write_Entity ("sprice_create", Value.Sprice_Create);
+      end if;
+      if not Value.Sprice_Modified.Is_Null then
+         Into.Write_Entity ("sprice_modified", Value.Sprice_Modified);
+      end if;
+      if not Value.Sprice_Expire.Is_Null then
+         Into.Write_Entity ("sprice_expire", Value.Sprice_Expire);
+      end if;
+      Serialize (Into, "tier_prices", Value.Tier_Prices);
+      Serialize (Into, "advanced_prices", Value.Advanced_Prices);
+      if not Value.Measure_Unit.Is_Null then
+         Into.Write_Entity ("measure_unit", Value.Measure_Unit);
+      end if;
+      Serialize (Into, "unit_price", Value.Unit_Price);
+      if not Value.Prices_Inc_Tax.Is_Null then
+         Into.Write_Entity ("prices_inc_tax", Value.Prices_Inc_Tax);
+      end if;
+      Serialize (Into, "quantity", Value.Quantity);
+      if not Value.Warehouse_Id.Is_Null then
+         Into.Write_Entity ("warehouse_id", Value.Warehouse_Id);
+      end if;
+      if not Value.In_Stock.Is_Null then
+         Into.Write_Entity ("in_stock", Value.In_Stock);
+      end if;
+      if not Value.Backorder_Status.Is_Null then
+         Into.Write_Entity ("backorder_status", Value.Backorder_Status);
+      end if;
+      if not Value.Manage_Stock.Is_Null then
+         Into.Write_Entity ("manage_stock", Value.Manage_Stock);
+      end if;
+      Serialize (Into, "min_order_quantity", Value.Min_Order_Quantity);
+      Serialize (Into, "max_order_quantity", Value.Max_Order_Quantity);
+      Serialize (Into, "low_stock_threshold", Value.Low_Stock_Threshold);
+      Serialize (Into, "weight", Value.Weight);
+      Serialize (Into, "width", Value.Width);
+      Serialize (Into, "height", Value.Height);
+      Serialize (Into, "length", Value.Length);
+      if not Value.Weight_Unit.Is_Null then
+         Into.Write_Entity ("weight_unit", Value.Weight_Unit);
+      end if;
+      if not Value.Sku.Is_Null then
+         Into.Write_Entity ("sku", Value.Sku);
+      end if;
+      if not Value.Barcode.Is_Null then
+         Into.Write_Entity ("barcode", Value.Barcode);
+      end if;
+      if not Value.Gtin.Is_Null then
+         Into.Write_Entity ("gtin", Value.Gtin);
+      end if;
+      if not Value.Upc.Is_Null then
+         Into.Write_Entity ("upc", Value.Upc);
+      end if;
+      if not Value.Ean.Is_Null then
+         Into.Write_Entity ("ean", Value.Ean);
+      end if;
+      if not Value.Mpn.Is_Null then
+         Into.Write_Entity ("mpn", Value.Mpn);
+      end if;
+      if not Value.Isbn.Is_Null then
+         Into.Write_Entity ("isbn", Value.Isbn);
+      end if;
+      if not Value.Seo_Url.Is_Null then
+         Into.Write_Entity ("seo_url", Value.Seo_Url);
+      end if;
+      if not Value.Manufacturer.Is_Null then
+         Into.Write_Entity ("manufacturer", Value.Manufacturer);
+      end if;
+      if not Value.Created_At.Is_Null then
+         Into.Write_Entity ("created_at", Value.Created_At);
+      end if;
+      if not Value.Meta_Title.Is_Null then
+         Into.Write_Entity ("meta_title", Value.Meta_Title);
+      end if;
+      if not Value.Meta_Keywords.Is_Null then
+         Into.Write_Entity ("meta_keywords", Value.Meta_Keywords);
+      end if;
+      if not Value.Meta_Description.Is_Null then
+         Into.Write_Entity ("meta_description", Value.Meta_Description);
+      end if;
+      if not Value.Url.Is_Null then
+         Into.Write_Entity ("url", Value.Url);
+      end if;
+      if not Value.Tax_Class_Id.Is_Null then
+         Into.Write_Entity ("tax_class_id", Value.Tax_Class_Id);
+      end if;
+      if not Value.Taxable.Is_Null then
+         Into.Write_Entity ("taxable", Value.Taxable);
+      end if;
+      Serialize (Into, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
+      if not Value.Is_Free_Shipping.Is_Null then
+         Into.Write_Entity ("is_free_shipping", Value.Is_Free_Shipping);
+      end if;
+      if not Value.Country_Of_Origin.Is_Null then
+         Into.Write_Entity ("country_of_origin", Value.Country_Of_Origin);
+      end if;
+      if not Value.Harmonized_System_Code.Is_Null then
+         Into.Write_Entity ("harmonized_system_code", Value.Harmonized_System_Code);
+      end if;
+      if not Value.Processing_Profile_Id.Is_Null then
+         Into.Write_Entity ("processing_profile_id", Value.Processing_Profile_Id);
+      end if;
+      if not Value.Marketplace_Item_Properties.Is_Null then
+         Into.Write_Entity ("marketplace_item_properties", Value.Marketplace_Item_Properties);
+      end if;
+      if not Value.Clear_Cache.Is_Null then
+         Into.Write_Entity ("clear_cache", Value.Clear_Cache);
+      end if;
+      if not Value.Idempotency_Key.Is_Null then
+         Into.Write_Entity ("idempotency_key", Value.Idempotency_Key);
+      end if;
+      Into.End_Entity (Name);
+   end Serialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
+                        Value : in ProductVariantAdd_Type_Vectors.Vector) is
+   begin
+      Into.Start_Array (Name);
+      for Item of Value loop
+         Serialize (Into, "", Item);
+      end loop;
+      Into.End_Array (Name);
+   end Serialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : out .Models.ProductVariantAdd_Type) is
+      Object : Swagger.Value_Type;
+   begin
+      Swagger.Streams.Deserialize (From, Name, Object);
+      Swagger.Streams.Deserialize (Object, "product_id", Value.Product_Id);
+      Deserialize (Object, "attributes", Value.Attributes);
+      Swagger.Streams.Deserialize (Object, "name", Value.Name);
+      Swagger.Streams.Deserialize (Object, "model", Value.Model);
+      Swagger.Streams.Deserialize (Object, "description", Value.Description);
+      Swagger.Streams.Deserialize (Object, "short_description", Value.Short_Description);
+      Swagger.Streams.Deserialize (Object, "available_for_view", Value.Available_For_View);
+      Swagger.Streams.Deserialize (Object, "available_for_sale", Value.Available_For_Sale);
+      Swagger.Streams.Deserialize (Object, "status", Value.Status);
+      Swagger.Streams.Deserialize (Object, "is_virtual", Value.Is_Virtual);
+      Swagger.Streams.Deserialize (Object, "is_default", Value.Is_Default);
+      Swagger.Streams.Deserialize (Object, "store_id", Value.Store_Id);
+      Swagger.Streams.Deserialize (Object, "stores_ids", Value.Stores_Ids);
+      Swagger.Streams.Deserialize (Object, "lang_id", Value.Lang_Id);
+      Swagger.Streams.Deserialize (Object, "price", Value.Price);
+      Swagger.Streams.Deserialize (Object, "old_price", Value.Old_Price);
+      Swagger.Streams.Deserialize (Object, "cost_price", Value.Cost_Price);
+      Swagger.Streams.Deserialize (Object, "special_price", Value.Special_Price);
+      Swagger.Streams.Deserialize (Object, "sprice_create", Value.Sprice_Create);
+      Swagger.Streams.Deserialize (Object, "sprice_modified", Value.Sprice_Modified);
+      Swagger.Streams.Deserialize (Object, "sprice_expire", Value.Sprice_Expire);
+      Deserialize (Object, "tier_prices", Value.Tier_Prices);
+      Deserialize (Object, "advanced_prices", Value.Advanced_Prices);
+      Swagger.Streams.Deserialize (Object, "measure_unit", Value.Measure_Unit);
+      Swagger.Streams.Deserialize (Object, "unit_price", Value.Unit_Price);
+      Swagger.Streams.Deserialize (Object, "prices_inc_tax", Value.Prices_Inc_Tax);
+      Swagger.Streams.Deserialize (Object, "quantity", Value.Quantity);
+      Swagger.Streams.Deserialize (Object, "warehouse_id", Value.Warehouse_Id);
+      Swagger.Streams.Deserialize (Object, "in_stock", Value.In_Stock);
+      Swagger.Streams.Deserialize (Object, "backorder_status", Value.Backorder_Status);
+      Swagger.Streams.Deserialize (Object, "manage_stock", Value.Manage_Stock);
+      Swagger.Streams.Deserialize (Object, "min_order_quantity", Value.Min_Order_Quantity);
+      Swagger.Streams.Deserialize (Object, "max_order_quantity", Value.Max_Order_Quantity);
+      Swagger.Streams.Deserialize (Object, "low_stock_threshold", Value.Low_Stock_Threshold);
+      Swagger.Streams.Deserialize (Object, "weight", Value.Weight);
+      Swagger.Streams.Deserialize (Object, "width", Value.Width);
+      Swagger.Streams.Deserialize (Object, "height", Value.Height);
+      Swagger.Streams.Deserialize (Object, "length", Value.Length);
+      Swagger.Streams.Deserialize (Object, "weight_unit", Value.Weight_Unit);
+      Swagger.Streams.Deserialize (Object, "sku", Value.Sku);
+      Swagger.Streams.Deserialize (Object, "barcode", Value.Barcode);
+      Swagger.Streams.Deserialize (Object, "gtin", Value.Gtin);
+      Swagger.Streams.Deserialize (Object, "upc", Value.Upc);
+      Swagger.Streams.Deserialize (Object, "ean", Value.Ean);
+      Swagger.Streams.Deserialize (Object, "mpn", Value.Mpn);
+      Swagger.Streams.Deserialize (Object, "isbn", Value.Isbn);
+      Swagger.Streams.Deserialize (Object, "seo_url", Value.Seo_Url);
+      Swagger.Streams.Deserialize (Object, "manufacturer", Value.Manufacturer);
+      Swagger.Streams.Deserialize (Object, "created_at", Value.Created_At);
+      Swagger.Streams.Deserialize (Object, "meta_title", Value.Meta_Title);
+      Swagger.Streams.Deserialize (Object, "meta_keywords", Value.Meta_Keywords);
+      Swagger.Streams.Deserialize (Object, "meta_description", Value.Meta_Description);
+      Swagger.Streams.Deserialize (Object, "url", Value.Url);
+      Swagger.Streams.Deserialize (Object, "tax_class_id", Value.Tax_Class_Id);
+      Swagger.Streams.Deserialize (Object, "taxable", Value.Taxable);
+      Swagger.Streams.Deserialize (Object, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
+      Swagger.Streams.Deserialize (Object, "is_free_shipping", Value.Is_Free_Shipping);
+      Swagger.Streams.Deserialize (Object, "country_of_origin", Value.Country_Of_Origin);
+      Swagger.Streams.Deserialize (Object, "harmonized_system_code", Value.Harmonized_System_Code);
+      Swagger.Streams.Deserialize (Object, "processing_profile_id", Value.Processing_Profile_Id);
+      Swagger.Streams.Deserialize (Object, "marketplace_item_properties", Value.Marketplace_Item_Properties);
+      Swagger.Streams.Deserialize (Object, "clear_cache", Value.Clear_Cache);
+      Swagger.Streams.Deserialize (Object, "idempotency_key", Value.Idempotency_Key);
+   end Deserialize;
+
+   procedure Deserialize (From  : in Swagger.Value_Type;
+                          Name  : in String;
+                          Value : in out ProductVariantAdd_Type_Vectors.Vector) is
+      List : Swagger.Value_Array_Type;
+      Item : .Models.ProductVariantAdd_Type;
+   begin
+      Value.Clear;
+      Swagger.Streams.Deserialize (From, Name, List);
+      for Data of List loop
+         Deserialize (Data, "", Item);
+         Value.Append (Item);
+      end loop;
+   end Deserialize;
+
+   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
+                        Name  : in String;
                         Value : in .Models.ResponseAnalyticsReportResult_Type) is
    begin
       Into.Start_Entity (Name);
@@ -27895,118 +28074,6 @@ package body .Models is
 
    procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
                         Name  : in String;
-                        Value : in .Models.Basket_Type) is
-   begin
-      Into.Start_Entity (Name);
-      if not Value.Id.Is_Null then
-         Into.Write_Entity ("id", Value.Id);
-      end if;
-      Serialize (Into, "customer", Value.Customer);
-      Into.Write_Entity ("basket_url", Value.Basket_Url);
-      Serialize (Into, "created_at", Value.Created_At);
-      Serialize (Into, "modified_at", Value.Modified_At);
-      Serialize (Into, "currency", Value.Currency);
-      Serialize (Into, "basket_products", Value.Basket_Products);
-      Into.Write_Entity ("additional_fields", Value.Additional_Fields);
-      Into.Write_Entity ("custom_fields", Value.Custom_Fields);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in Basket_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.Basket_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "id", Value.Id);
-      Deserialize (Object, "customer", Value.Customer);
-      Swagger.Streams.Deserialize (Object, "basket_url", Value.Basket_Url);
-      Deserialize (Object, "created_at", Value.Created_At);
-      Deserialize (Object, "modified_at", Value.Modified_At);
-      Deserialize (Object, "currency", Value.Currency);
-      Deserialize (Object, "basket_products", Value.Basket_Products);
-      Swagger.Streams.Deserialize (Object, "additional_fields", Value.Additional_Fields);
-      Swagger.Streams.Deserialize (Object, "custom_fields", Value.Custom_Fields);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out Basket_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.Basket_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in .Models.BasketInfo200Response_Type) is
-   begin
-      Into.Start_Entity (Name);
-      if not Value.Return_Code.Is_Null then
-         Into.Write_Entity ("return_code", Value.Return_Code);
-      end if;
-      if not Value.Return_Message.Is_Null then
-         Into.Write_Entity ("return_message", Value.Return_Message);
-      end if;
-      Serialize (Into, "result", Value.Result);
-      Into.End_Entity (Name);
-   end Serialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
-                        Value : in BasketInfo200Response_Type_Vectors.Vector) is
-   begin
-      Into.Start_Array (Name);
-      for Item of Value loop
-         Serialize (Into, "", Item);
-      end loop;
-      Into.End_Array (Name);
-   end Serialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : out .Models.BasketInfo200Response_Type) is
-      Object : Swagger.Value_Type;
-   begin
-      Swagger.Streams.Deserialize (From, Name, Object);
-      Swagger.Streams.Deserialize (Object, "return_code", Value.Return_Code);
-      Swagger.Streams.Deserialize (Object, "return_message", Value.Return_Message);
-      Deserialize (Object, "result", Value.Result);
-   end Deserialize;
-
-   procedure Deserialize (From  : in Swagger.Value_Type;
-                          Name  : in String;
-                          Value : in out BasketInfo200Response_Type_Vectors.Vector) is
-      List : Swagger.Value_Array_Type;
-      Item : .Models.BasketInfo200Response_Type;
-   begin
-      Value.Clear;
-      Swagger.Streams.Deserialize (From, Name, List);
-      for Data of List loop
-         Deserialize (Data, "", Item);
-         Value.Append (Item);
-      end loop;
-   end Deserialize;
-
-   procedure Serialize (Into  : in out Swagger.Streams.Output_Stream'Class;
-                        Name  : in String;
                         Value : in .Models.ProductUpdate_Type) is
    begin
       Into.Start_Entity (Name);
@@ -28044,6 +28111,7 @@ package body .Models is
       Serialize (Into, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
       Serialize (Into, "retail_price", Value.Retail_Price);
       Serialize (Into, "tier_prices", Value.Tier_Prices);
+      Serialize (Into, "advanced_prices", Value.Advanced_Prices);
       Serialize (Into, "reserve_price", Value.Reserve_Price);
       Serialize (Into, "buyitnow_price", Value.Buyitnow_Price);
       if not Value.Taxable.Is_Null then
@@ -28256,6 +28324,18 @@ package body .Models is
       if not Value.Economic_Operator_Id.Is_Null then
          Into.Write_Entity ("economic_operator_id", Value.Economic_Operator_Id);
       end if;
+      if not Value.Gpsr_Manufacturer_Type.Is_Null then
+         Into.Write_Entity ("gpsr_manufacturer_type", Value.Gpsr_Manufacturer_Type);
+      end if;
+      if not Value.Gpsr_Responsible_Person_Type.Is_Null then
+         Into.Write_Entity ("gpsr_responsible_person_type", Value.Gpsr_Responsible_Person_Type);
+      end if;
+      if not Value.Gpsr_Serial_Number.Is_Null then
+         Into.Write_Entity ("gpsr_serial_number", Value.Gpsr_Serial_Number);
+      end if;
+      if not Value.Gpsr_Safety_Warnings.Is_Null then
+         Into.Write_Entity ("gpsr_safety_warnings", Value.Gpsr_Safety_Warnings);
+      end if;
       if not Value.Idempotency_Key.Is_Null then
          Into.Write_Entity ("idempotency_key", Value.Idempotency_Key);
       end if;
@@ -28295,6 +28375,7 @@ package body .Models is
       Swagger.Streams.Deserialize (Object, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
       Swagger.Streams.Deserialize (Object, "retail_price", Value.Retail_Price);
       Deserialize (Object, "tier_prices", Value.Tier_Prices);
+      Deserialize (Object, "advanced_prices", Value.Advanced_Prices);
       Swagger.Streams.Deserialize (Object, "reserve_price", Value.Reserve_Price);
       Swagger.Streams.Deserialize (Object, "buyitnow_price", Value.Buyitnow_Price);
       Swagger.Streams.Deserialize (Object, "taxable", Value.Taxable);
@@ -28379,6 +28460,10 @@ package body .Models is
       Swagger.Streams.Deserialize (Object, "manufacturer_ids", Value.Manufacturer_Ids);
       Swagger.Streams.Deserialize (Object, "responsible_person_ids", Value.Responsible_Person_Ids);
       Swagger.Streams.Deserialize (Object, "economic_operator_id", Value.Economic_Operator_Id);
+      Swagger.Streams.Deserialize (Object, "gpsr_manufacturer_type", Value.Gpsr_Manufacturer_Type);
+      Swagger.Streams.Deserialize (Object, "gpsr_responsible_person_type", Value.Gpsr_Responsible_Person_Type);
+      Swagger.Streams.Deserialize (Object, "gpsr_serial_number", Value.Gpsr_Serial_Number);
+      Swagger.Streams.Deserialize (Object, "gpsr_safety_warnings", Value.Gpsr_Safety_Warnings);
       Swagger.Streams.Deserialize (Object, "idempotency_key", Value.Idempotency_Key);
    end Deserialize;
 
@@ -28462,6 +28547,7 @@ package body .Models is
       Serialize (Into, "cost_price", Value.Cost_Price);
       Serialize (Into, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
       Serialize (Into, "tier_prices", Value.Tier_Prices);
+      Serialize (Into, "advanced_prices", Value.Advanced_Prices);
       Serialize (Into, "group_prices", Value.Group_Prices);
       Serialize (Into, "buyitnow_price", Value.Buyitnow_Price);
       Serialize (Into, "reserve_price", Value.Reserve_Price);
@@ -28707,6 +28793,18 @@ package body .Models is
       if not Value.Responsible_Person_Ids.Is_Null then
          Into.Write_Entity ("responsible_person_ids", Value.Responsible_Person_Ids);
       end if;
+      if not Value.Gpsr_Manufacturer_Type.Is_Null then
+         Into.Write_Entity ("gpsr_manufacturer_type", Value.Gpsr_Manufacturer_Type);
+      end if;
+      if not Value.Gpsr_Responsible_Person_Type.Is_Null then
+         Into.Write_Entity ("gpsr_responsible_person_type", Value.Gpsr_Responsible_Person_Type);
+      end if;
+      if not Value.Gpsr_Serial_Number.Is_Null then
+         Into.Write_Entity ("gpsr_serial_number", Value.Gpsr_Serial_Number);
+      end if;
+      if not Value.Gpsr_Safety_Warnings.Is_Null then
+         Into.Write_Entity ("gpsr_safety_warnings", Value.Gpsr_Safety_Warnings);
+      end if;
       if not Value.Idempotency_Key.Is_Null then
          Into.Write_Entity ("idempotency_key", Value.Idempotency_Key);
       end if;
@@ -28757,6 +28855,7 @@ package body .Models is
       Swagger.Streams.Deserialize (Object, "cost_price", Value.Cost_Price);
       Swagger.Streams.Deserialize (Object, "fixed_cost_shipping_price", Value.Fixed_Cost_Shipping_Price);
       Deserialize (Object, "tier_prices", Value.Tier_Prices);
+      Deserialize (Object, "advanced_prices", Value.Advanced_Prices);
       Deserialize (Object, "group_prices", Value.Group_Prices);
       Swagger.Streams.Deserialize (Object, "buyitnow_price", Value.Buyitnow_Price);
       Swagger.Streams.Deserialize (Object, "reserve_price", Value.Reserve_Price);
@@ -28858,6 +28957,10 @@ package body .Models is
       Deserialize (Object, "personalization_questions", Value.Personalization_Questions);
       Swagger.Streams.Deserialize (Object, "manufacturer_ids", Value.Manufacturer_Ids);
       Swagger.Streams.Deserialize (Object, "responsible_person_ids", Value.Responsible_Person_Ids);
+      Swagger.Streams.Deserialize (Object, "gpsr_manufacturer_type", Value.Gpsr_Manufacturer_Type);
+      Swagger.Streams.Deserialize (Object, "gpsr_responsible_person_type", Value.Gpsr_Responsible_Person_Type);
+      Swagger.Streams.Deserialize (Object, "gpsr_serial_number", Value.Gpsr_Serial_Number);
+      Swagger.Streams.Deserialize (Object, "gpsr_safety_warnings", Value.Gpsr_Safety_Warnings);
       Swagger.Streams.Deserialize (Object, "idempotency_key", Value.Idempotency_Key);
    end Deserialize;
 
