@@ -5186,6 +5186,7 @@ package .Models is
        Shopline_Shared_Secret : Swagger.Nullable_UString;
        Shopify_Access_Token : Swagger.Nullable_UString;
        Shopify_Client_Id : Swagger.Nullable_UString;
+       Shopify_Refresh_Token : Swagger.Nullable_UString;
        Shopify_Api_Key : Swagger.Nullable_UString;
        Shopify_Api_Password : Swagger.Nullable_UString;
        Shopify_Shared_Secret : Swagger.Nullable_UString;
@@ -7716,6 +7717,7 @@ package .Models is
        Inventory_Level : Swagger.Number;
        Inventory : .Models.ProductInventory_Type_Vectors.Vector;
        Min_Quantity : Swagger.Number;
+       Max_Quantity : Swagger.Number;
        Low_Stock_Threshold : Swagger.Number;
        Default_Qty_In_Pack : Swagger.Number;
        Is_Qty_In_Pack_Fixed : Swagger.Nullable_Boolean;

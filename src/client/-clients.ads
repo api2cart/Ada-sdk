@@ -106,6 +106,7 @@ package .Clients is
        Shopline_Shared_Secret : in Swagger.Nullable_UString;
        Shopify_Access_Token : in Swagger.Nullable_UString;
        Shopify_Client_Id : in Swagger.Nullable_UString;
+       Shopify_Refresh_Token : in Swagger.Nullable_UString;
        Shopify_Api_Key : in Swagger.Nullable_UString;
        Shopify_Api_Password : in Swagger.Nullable_UString;
        Shopify_Shared_Secret : in Swagger.Nullable_UString;
@@ -1294,6 +1295,15 @@ package .Clients is
       (Client : in out Client_Type;
        Order_Invoice_Add_Type : in .Models.OrderInvoiceAdd_Type;
        Result : out .Models.AttributeAdd200Response_Type);
+
+   --  order.invoice.delete
+   --  Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+   procedure Order_Invoice_Delete
+      (Client : in out Client_Type;
+       Id : in Swagger.UString;
+       Order_Id : in Swagger.UString;
+       Store_Id : in Swagger.Nullable_UString;
+       Result : out .Models.AttributeValueDelete200Response_Type);
 
    --  order.invoice.list
    --  Get list of invoices the store issued for orders. Only the invoices of one store are returned, also when filtered by order_ids or ids: the store given in store_id, or the default store when store_id is not given.

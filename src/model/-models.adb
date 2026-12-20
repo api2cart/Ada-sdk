@@ -9834,6 +9834,9 @@ package body .Models is
       if not Value.Shopify_Client_Id.Is_Null then
          Into.Write_Entity ("shopify_client_id", Value.Shopify_Client_Id);
       end if;
+      if not Value.Shopify_Refresh_Token.Is_Null then
+         Into.Write_Entity ("shopify_refresh_token", Value.Shopify_Refresh_Token);
+      end if;
       if not Value.Shopify_Api_Key.Is_Null then
          Into.Write_Entity ("shopify_api_key", Value.Shopify_Api_Key);
       end if;
@@ -10232,6 +10235,7 @@ package body .Models is
       Swagger.Streams.Deserialize (Object, "shopline_shared_secret", Value.Shopline_Shared_Secret);
       Swagger.Streams.Deserialize (Object, "shopify_access_token", Value.Shopify_Access_Token);
       Swagger.Streams.Deserialize (Object, "shopify_client_id", Value.Shopify_Client_Id);
+      Swagger.Streams.Deserialize (Object, "shopify_refresh_token", Value.Shopify_Refresh_Token);
       Swagger.Streams.Deserialize (Object, "shopify_api_key", Value.Shopify_Api_Key);
       Swagger.Streams.Deserialize (Object, "shopify_api_password", Value.Shopify_Api_Password);
       Swagger.Streams.Deserialize (Object, "shopify_shared_secret", Value.Shopify_Shared_Secret);
@@ -14817,6 +14821,7 @@ package body .Models is
       Serialize (Into, "inventory_level", Value.Inventory_Level);
       Serialize (Into, "inventory", Value.Inventory);
       Serialize (Into, "min_quantity", Value.Min_Quantity);
+      Serialize (Into, "max_quantity", Value.Max_Quantity);
       Serialize (Into, "low_stock_threshold", Value.Low_Stock_Threshold);
       Serialize (Into, "default_qty_in_pack", Value.Default_Qty_In_Pack);
       Into.Write_Entity ("is_qty_in_pack_fixed", Value.Is_Qty_In_Pack_Fixed);
@@ -14887,6 +14892,7 @@ package body .Models is
       Swagger.Streams.Deserialize (Object, "inventory_level", Value.Inventory_Level);
       Deserialize (Object, "inventory", Value.Inventory);
       Swagger.Streams.Deserialize (Object, "min_quantity", Value.Min_Quantity);
+      Swagger.Streams.Deserialize (Object, "max_quantity", Value.Max_Quantity);
       Swagger.Streams.Deserialize (Object, "low_stock_threshold", Value.Low_Stock_Threshold);
       Swagger.Streams.Deserialize (Object, "default_qty_in_pack", Value.Default_Qty_In_Pack);
       Swagger.Streams.Deserialize (Object, "is_qty_in_pack_fixed", Value.Is_Qty_In_Pack_Fixed);
